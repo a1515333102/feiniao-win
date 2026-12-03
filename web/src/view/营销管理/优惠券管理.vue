@@ -421,10 +421,10 @@ onMounted(async () => {
 </script>
 
 <style scoped lang="scss">
-.coupon-page { min-height: calc(100vh - 140px); padding: 16px; background: #f0f2f5; }
+.coupon-page { min-height: calc(100vh - 140px); padding: 16px; background: var(--ky-paper); }
 .filter-card, .table-card { padding: 16px; margin-bottom: 14px; background: #fff; border-radius: 4px; }
-.toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; color: #909399; font-size: 13px; }
+.toolbar { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; color: var(--ky-text-3); font-size: 13px; }
 .pager { justify-content: flex-end; margin-top: 16px; }
-.tip { margin-left: 10px; color: #909399; font-size: 12px; }
+.tip { margin-left: 10px; color: var(--ky-text-3); font-size: 12px; }
 .mb16 { margin-bottom: 16px; }
 </style>

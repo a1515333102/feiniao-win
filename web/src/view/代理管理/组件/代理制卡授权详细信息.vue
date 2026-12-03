@@ -252,15 +252,16 @@ const 读取详细信息 = async (id: number) => {
   height: 50px;
   margin-top: 25px;
   font-size: 22px;
-  border-bottom: 1px solid #f0f0f0;
+  border-bottom: 1px solid var(--ky-line-soft);
+  /* 原来是一条彩虹流光（青/荧光黄/蓝/红/霓虹绿），收成琥珀单色系的明暗流动 */
   background-image: -webkit-linear-gradient(
           left,
-          rgb(42, 134, 141),
-          #e9e625dc 20%,
-          #3498db 40%,
-          #e74c3c 60%,
-          #09ff009a 80%,
-          rgba(82, 196, 204, 0.281) 100%
+          rgb(196, 130, 14),
+          #e6c896 20%,
+          #8d5a06 40%,
+          #c4820e 60%,
+          #d9a545 80%,
+          #a86d0c 100%
   );
   -webkit-text-fill-color: transparent;
   -webkit-background-clip: text;
@@ -269,7 +270,7 @@ const 读取详细信息 = async (id: number) => {
 }
 
 .is-penultimate > .el-tree-node__content {
-  color: #626aef;
+  color: var(--ky-accent);
 }
 
 

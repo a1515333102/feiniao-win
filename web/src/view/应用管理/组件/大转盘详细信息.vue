@@ -44,7 +44,7 @@
           <el-icon size="16" @click="onPrizeMoveUp(index)" :class="{ 'is-disabled': index == 0 }">
             <SortUp/>
           </el-icon>
-          <el-icon size="16" style="color: #f56d6d;" @click="onPrizeDelete(index)">
+          <el-icon size="16" style="color: var(--el-color-danger);" @click="onPrizeDelete(index)">
             <Delete/>
           </el-icon>
         </div>
@@ -60,7 +60,7 @@
     <el-divider content-position="left">外观配置</el-divider>
     <el-form :model="data" label-width="140px">
       <el-form-item label="转盘主题色">
-        <el-input v-model="data.themeColor" placeholder="如 #FF6B6B,不填用默认渐变色"/>
+        <el-input v-model="data.themeColor" placeholder="如 var(--el-color-danger),不填用默认渐变色"/>
         <el-text type="warning">转盘完全由前端CSS实现,可选自定义主题色</el-text>
       </el-form-item>
     </el-form>
@@ -212,7 +212,7 @@ defineExpose({getData, update, 校验概率})
     margin-left: 10px;
     padding: 5px;
     border: 1px solid rgb(235, 238, 245);
-    color: #409EFF;
+    color: var(--ky-accent);
     speak: none;
     font-style: normal;
     font-variant: normal;

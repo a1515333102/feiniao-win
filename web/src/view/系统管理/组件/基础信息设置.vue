@@ -214,7 +214,7 @@ const downloadFile = (data, filename) => {
 
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {

@@ -60,7 +60,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-popconfirm title="确定删除勾选日志?" width="200"
                        @confirm="on批量删除(1)" confirm-button-text="确定"
                        cancel-button-text="取消">
@@ -78,7 +78,7 @@
               <el-icon v-if="is移动端()">
                 <More/>
               </el-icon>
-              <span v-else style="display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:5px 10px;border:1px solid rgb(235,238,245);border-radius:4px;cursor:pointer;font-size:14px;color:#606266;white-space:nowrap;">
+              <span v-else style="display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:5px 10px;border:1px solid rgb(235,238,245);border-radius:4px;cursor:pointer;font-size:14px;color:var(--ky-text-2);white-space:nowrap;">
                 <el-icon style="margin:0!important;border:none!important;padding:0!important;font-size:14px;"><More/></el-icon>
                 <span>更多功能</span>
               </span>
@@ -115,7 +115,7 @@
                 :max-height="tableHeight"
                 highlight-current-row
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}  ">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}  ">
         <el-table-column type="selection" width="45"/>
         <!--        <el-table-column prop="Id" label="Id" width="80"/>-->
         <el-table-column prop="PayOrder" label="订单id" width="170"/>
@@ -200,8 +200,8 @@
         <el-table-column prop="Note" label="备注" show-overflow-tooltip="">
           <template #default="scope">
             <el-button link type="primary" size="default"
-                       @click="on订单备注被改变(scope.$index,scope.row.PayOrder,scope.row.Note)" style="color:#79bbff">
-              <el-icon color="#79bbff" size="18" class="管理员备注编辑">
+                       @click="on订单备注被改变(scope.$index,scope.row.PayOrder,scope.row.Note)" style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" size="18" class="管理员备注编辑">
                 <Edit/>
               </el-icon>
             </el-button>
@@ -213,16 +213,16 @@
         <el-table-column prop="PayOrder2" label="支付通道订单ID" width="170" show-overflow-tooltip=""/>
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" width="110">
           <template #default="scope">
-            <el-button link type="primary" size="default" @click="on单个退款(scope.row)" style="color:#f56d6d"
+            <el-button link type="primary" size="default" @click="on单个退款(scope.row)" style="color:var(--el-color-danger)"
                        v-show="scope.row.Status===3">
-              <el-icon color="#f56d6d" class="no-inherit">
+              <el-icon color="var(--el-color-danger)" class="no-inherit">
                 <Edit/>
               </el-icon>
               退款
             </el-button>
-            <el-button link type="primary" size="default" @click="on手动补单(scope.row)" style="color:#e6a23c"
+            <el-button link type="primary" size="default" @click="on手动补单(scope.row)" style="color:var(--ky-accent)"
                        v-show="scope.row.Status===1 || scope.row.Status===7">
-              <el-icon color="#e6a23c" class="no-inherit">
+              <el-icon color="var(--ky-accent)" class="no-inherit">
                 <Edit/>
               </el-icon>
               补单
@@ -350,7 +350,7 @@ const on批量删除用户名或关键字 = async (Type: number) => {
 
 // table元素
 import {useTableHeight} from "@/composables/useTableHeight";
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(85)
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()
 const on表格列宽被改变 = (newWidth: any, oldWidth: any, columns: any, event: any) => {
   let 局_列宽数组: number[] = 表格读取列宽数组(tableRef.value)
 
@@ -608,7 +608,7 @@ const on手动补单 = async (订单: any) => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -633,7 +633,7 @@ const on手动补单 = async (订单: any) => {
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -642,8 +642,8 @@ const on手动补单 = async (订单: any) => {
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -655,7 +655,7 @@ const on手动补单 = async (订单: any) => {
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -675,7 +675,7 @@ const on手动补单 = async (订单: any) => {
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -692,7 +692,7 @@ const on手动补单 = async (订单: any) => {
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -706,7 +706,7 @@ const on手动补单 = async (订单: any) => {
   padding: 2px 5px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }

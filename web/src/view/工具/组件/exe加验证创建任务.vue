@@ -313,19 +313,19 @@ const 安全强度 = computed({
     for (const key in 安全强度map) {
       if (JSON.stringify(安全强度map[key].sort()) === JSON.stringify(安全项目选中.value.sort())) {
         if (key=="自定义"){
-          安全强度选中颜色.value="#909399"
+          安全强度选中颜色.value="#8b8880"
         }else if (key=="高兼容"){
-          安全强度选中颜色.value="#67C23A"
+          安全强度选中颜色.value="#2f7a55"
         }else if (key=="平衡"){
-          安全强度选中颜色.value="#409EFF"
+          安全强度选中颜色.value="#c4820e"
         }else if (key=="高安全"){
-          安全强度选中颜色.value="#E6A23C"
+          安全强度选中颜色.value="#c4820e"
         }
         return key;
       }
     }
     // 如果没有匹配的，返回 "自定义"
-    安全强度选中颜色.value="#ebeef5"
+    安全强度选中颜色.value="#efebe2"
     return "自定义";
   },
   set: (value) => {
@@ -340,7 +340,7 @@ const 安全强度 = computed({
 
 
 
-const 安全强度选中颜色 = ref("#efef00")
+const 安全强度选中颜色 = ref("#c4820e") // 默认「平衡」档，与下方映射保持同色
 const 安全强度options = ['高兼容', '平衡', '高安全', '自定义']
 
 const on安全强度被点击 = (value) => {

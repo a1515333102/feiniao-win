@@ -50,7 +50,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-popconfirm title="确定注销勾选在线用户?" width="200" @confirm="on批量注销" confirm-button-text="确定"
                        cancel-button-text="取消">
           <template #reference>
@@ -66,7 +66,7 @@
               <el-icon v-if="is移动端()">
                 <More/>
               </el-icon>
-              <span v-else style="display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:5px 10px;border:1px solid rgb(235,238,245);border-radius:4px;cursor:pointer;font-size:14px;color:#606266;white-space:nowrap;">
+              <span v-else style="display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:5px 10px;border:1px solid rgb(235,238,245);border-radius:4px;cursor:pointer;font-size:14px;color:var(--ky-text-2);white-space:nowrap;">
                 <el-icon style="margin:0!important;border:none!important;padding:0!important;font-size:14px;"><More/></el-icon>
                 <span>更多功能</span>
               </span>
@@ -100,7 +100,7 @@
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
                 fit="fit"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="Id" label="Id" width="80" show-overflow-tooltip=""/>
         <el-table-column prop="User" label="用户名" width="130" show-overflow-tooltip="">
@@ -176,8 +176,8 @@
           <template #default="scope">
             <el-button link type="primary" size="default" @click="on单个注销(scope.row.Id)"
                        v-if="scope.row.Status === 1"
-                       style="color:#f56d6d">
-              <el-icon color="#f56d6d" class="no-inherit">
+                       style="color:var(--el-color-danger)">
+              <el-icon color="var(--el-color-danger)" class="no-inherit">
                 <SwitchButton/>
               </el-icon>
               注销
@@ -452,7 +452,7 @@ const onGetLinkUserList = async () => {
 
 // table元素
 import {useTableHeight} from "@/composables/useTableHeight";
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(85)
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()
 const on表格列宽被改变 =  (newWidth: number, oldWidth: number, column: any, event: MouseEvent) => {
   let 局_列宽数组: number[] = 表格读取列宽数组(tableRef.value)
   localStorage.setItem('列宽_在线用户', JSON.stringify(局_列宽数组));
@@ -508,7 +508,7 @@ onBeforeUnmount(() => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -533,7 +533,7 @@ onBeforeUnmount(() => {
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -542,8 +542,8 @@ onBeforeUnmount(() => {
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -555,7 +555,7 @@ onBeforeUnmount(() => {
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -575,7 +575,7 @@ onBeforeUnmount(() => {
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -592,7 +592,7 @@ onBeforeUnmount(() => {
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -611,7 +611,7 @@ onBeforeUnmount(() => {
   padding: 7px 16px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }
@@ -620,10 +620,10 @@ onBeforeUnmount(() => {
   margin-right: 4px;
   cursor: pointer;
   vertical-align: middle;
-  color: #409eff;
+  color: var(--ky-accent);
 
   &:hover {
-    color: #66b1ff;
+    color: var(--ky-accent);
   }
 }
 

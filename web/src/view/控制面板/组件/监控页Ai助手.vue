@@ -27,7 +27,7 @@
 
     <!-- 未配置 API Key -->
     <div v-if="!hasApiKey" class="mon-ai-nokey">
-      <el-icon :size="28" color="#e6a23c"><WarningFilled /></el-icon>
+      <el-icon :size="28" color="var(--ky-accent)"><WarningFilled /></el-icon>
       <p class="nokey-title">未检测到 AI API Key</p>
       <p class="nokey-sub">请先到 系统设置 → AI配置 填写 OpenAI 兼容接口与 Key</p>
       <el-button size="small" type="primary" @click="on去配置">去系统设置配置</el-button>
@@ -552,7 +552,7 @@ onBeforeUnmount(() => {
   background: #fff;
   border-radius: 12px;
   box-shadow: 0 12px 40px rgba(31, 45, 61, 0.28);
-  border: 1px solid #e5eaf1;
+  border: 1px solid var(--ky-line);
   overflow: hidden;
 }
 
@@ -561,7 +561,7 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: center;
   padding: 10px 12px;
-  background: linear-gradient(135deg, #3a7bfd, #6f9cff);
+  background: linear-gradient(135deg, var(--ky-accent), var(--ky-accent-5));
   color: #fff;
   cursor: move;
   user-select: none;
@@ -586,7 +586,7 @@ onBeforeUnmount(() => {
   cursor: pointer;
   font-size: 16px;
   color: #fff;
-  &:hover { color: #e8f0ff; }
+  &:hover { color: var(--ky-accent-soft); }
 }
 
 .mon-ai-nokey {
@@ -598,16 +598,16 @@ onBeforeUnmount(() => {
   gap: 6px;
   padding: 24px;
   text-align: center;
-  color: #556070;
+  color: var(--ky-text-2);
   .nokey-title { font-size: 14px; font-weight: 600; color: #1f2937; margin: 4px 0 0; }
-  .nokey-sub { font-size: 12px; color: #8590a0; margin: 0 0 10px; line-height: 1.6; }
+  .nokey-sub { font-size: 12px; color: var(--ky-text-3); margin: 0 0 10px; line-height: 1.6; }
 }
 
 .mon-ai-messages {
   flex: 1;
   overflow-y: auto;
   padding: 8px;
-  background: #f7f9fc;
+  background: var(--ky-surface-2);
 }
 
 .mon-ai-empty {
@@ -616,10 +616,10 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #8590a0;
+  color: var(--ky-text-3);
   text-align: center;
   p { margin: 6px 0 0; font-size: 13px; }
-  .mon-ai-empty-sub { font-size: 11px; color: #a0aab8; margin-top: 2px; }
+  .mon-ai-empty-sub { font-size: 11px; color: var(--ky-text-3); margin-top: 2px; }
 }
 .mon-ai-empty-logo {
   width: 48px;
@@ -638,7 +638,7 @@ onBeforeUnmount(() => {
 .mon-ai-quick-tag {
   cursor: pointer;
   font-size: 12px;
-  &:hover { color: #3a7bfd; border-color: #3a7bfd; }
+  &:hover { color: var(--ky-accent); border-color: var(--ky-accent); }
 }
 
 .mon-ai-message {
@@ -648,23 +648,23 @@ onBeforeUnmount(() => {
 }
 .mon-ai-message-user {
   flex-direction: row-reverse;
-  .mon-ai-message-role { background: #3a7bfd; color: #fff; }
+  .mon-ai-message-role { background: var(--ky-accent); color: #fff; }
   .mon-ai-message-content { align-items: flex-end; }
-  .mon-ai-message-text { background: #e8f0ff; border-color: #d4e3ff; }
+  .mon-ai-message-text { background: var(--ky-accent-soft); border-color: var(--ky-accent-soft); }
 }
 .mon-ai-message-assistant {
-  .mon-ai-message-role { background: #2fb344; color: #fff; }
-  .mon-ai-message-text { background: #ebf9ee; border-color: #d6f0dd; }
+  .mon-ai-message-role { background: var(--el-color-success); color: #fff; }
+  .mon-ai-message-text { background: var(--ky-success-soft); border-color: var(--ky-success-soft); }
 }
 .mon-ai-message-tool-running {
-  .mon-ai-message-role { background: #e6a23c; color: #fff; }
+  .mon-ai-message-role { background: var(--ky-accent); color: #fff; }
 }
 .mon-ai-message-tool {
   width: 100%;
   .mon-ai-tool-header { margin-bottom: 4px; }
   .mon-ai-tool-result {
-    background: #fafafa;
-    border-color: #e4e7ed;
+    background: var(--ky-surface-2);
+    border-color: var(--ky-line);
     max-height: 160px;
     overflow-y: auto;
     font-size: 11px;
@@ -675,11 +675,11 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  background: #fdf6ec;
-  border: 1px solid #faecd8;
+  background: var(--ky-accent-soft);
+  border: 1px solid var(--ky-accent-soft);
   border-radius: 6px;
   font-size: 12px;
-  color: #e6a23c;
+  color: var(--ky-accent);
 }
 .mon-ai-message-role {
   flex-shrink: 0;
@@ -711,7 +711,7 @@ onBeforeUnmount(() => {
 }
 .mon-ai-cursor {
   animation: mon-ai-blink 1s infinite;
-  color: #3a7bfd;
+  color: var(--ky-accent);
 }
 @keyframes mon-ai-blink {
   0%, 50% { opacity: 1; }
@@ -720,7 +720,7 @@ onBeforeUnmount(() => {
 
 .mon-ai-input-area {
   padding: 8px;
-  border-top: 1px solid #e5eaf1;
+  border-top: 1px solid var(--ky-line);
   background: #fff;
 }
 .mon-ai-input-footer {
@@ -735,7 +735,7 @@ onBeforeUnmount(() => {
 }
 .mon-ai-hint {
   font-size: 11px;
-  color: #a0aab8;
+  color: var(--ky-text-3);
 }
 
 @media (max-width: 480px) {

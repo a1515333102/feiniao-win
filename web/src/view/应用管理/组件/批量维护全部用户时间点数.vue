@@ -631,7 +631,7 @@ const on对话框被关闭 = () => {
   gap: 24px;
   margin-bottom: 12px;
   font-size: 14px;
-  color: #606266;
+  color: var(--ky-text-2);
   flex-wrap: wrap;
 }
 
@@ -656,7 +656,7 @@ const on对话框被关闭 = () => {
 .预览标题 {
   margin-bottom: 8px;
   font-size: 14px;
-  color: #606266;
+  color: var(--ky-text-2);
 }
 
 .修改表单 {
@@ -686,12 +686,12 @@ const on对话框被关闭 = () => {
   margin-bottom: 10px;
   font-size: 14px;
   font-weight: 600;
-  color: #303133;
+  color: var(--ky-text);
 }
 
 .结果项 {
   line-height: 26px;
-  color: #606266;
+  color: var(--ky-text-2);
 }
 
 .提示行 {
@@ -699,7 +699,7 @@ const on对话框被关闭 = () => {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
-  color: #909399;
+  color: var(--ky-text-3);
 }
 
 @media screen and (max-width: 768px) {

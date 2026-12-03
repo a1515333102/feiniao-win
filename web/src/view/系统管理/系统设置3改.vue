@@ -3,7 +3,7 @@
     <el-tabs v-model="activeNames"  @tab-click="on折叠面板表项被打开">
       <el-tab-pane label="基础设置" name="基础设置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <Tools/>
           </el-icon>
           基础设置
@@ -13,7 +13,7 @@
       </el-tab-pane>
       <el-tab-pane label="在线支付配置" name="在线支付配置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <CreditCard/>
           </el-icon>
           在线支付配置
@@ -22,7 +22,7 @@
       </el-tab-pane>
       <el-tab-pane label="短信平台配置" name="短信平台配置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <ChatSquare/>
           </el-icon>
           短信平台配置
@@ -31,7 +31,7 @@
       </el-tab-pane>
       <el-tab-pane label="行为验证码平台配置" name="行为验证码平台配置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <ChatSquare/>
           </el-icon>
           行为验证码平台配置
@@ -40,7 +40,7 @@
       </el-tab-pane>
       <el-tab-pane label="云存储配置" name="云存储配置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <ChatSquare/>
           </el-icon>
           云存储配置
@@ -49,7 +49,7 @@
       </el-tab-pane>
       <el-tab-pane label="AI配置" name="AI配置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <MagicStick/>
           </el-icon>
           AI配置
@@ -58,7 +58,7 @@
       </el-tab-pane>
       <el-tab-pane label="实名接口配置" name="实名接口配置">
         <template #title>
-          <el-icon size="18" color="#73767a">
+          <el-icon size="18" color="var(--ky-text-3)">
             <Postcard/>
           </el-icon>
           实名接口配置

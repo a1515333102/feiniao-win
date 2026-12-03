@@ -460,7 +460,7 @@ interface 目录节点 {
 
 const 页面Ref = ref<HTMLElement>()
 const elTreeRef = ref<any>()
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(174)
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()
 
 const is加载中 = ref(false)
 const is已完成首次加载 = ref(false)
@@ -801,29 +801,29 @@ onBeforeUnmount(() => {
 
 <style scoped lang="scss">
 :global(:root) {
-  --cloud-bg: #f4f6f8;
+  --cloud-bg: var(--ky-surface-2);
   --cloud-surface: #ffffff;
-  --cloud-surface-alt: #f8fafc;
-  --cloud-surface-hover: #f1f5f9;
-  --cloud-surface-active: #eaf2ff;
-  --cloud-border: #dfe4ea;
-  --cloud-border-strong: #c7d0da;
-  --cloud-border-hover: #94a3b8;
+  --cloud-surface-alt: var(--ky-surface-2);
+  --cloud-surface-hover: var(--ky-surface-2);
+  --cloud-surface-active: var(--ky-accent-soft);
+  --cloud-border: var(--ky-line);
+  --cloud-border-strong: var(--ky-line-strong);
+  --cloud-border-hover: var(--ky-text-3);
   --cloud-text: #172033;
-  --cloud-text-secondary: #526071;
-  --cloud-text-tertiary: #7b8798;
+  --cloud-text-secondary: var(--ky-text-2);
+  --cloud-text-tertiary: var(--ky-text-3);
   --cloud-text-inverse: #ffffff;
-  --cloud-accent: #2563eb;
-  --cloud-accent-hover: #1d4ed8;
-  --cloud-accent-active: #1e40af;
-  --cloud-accent-soft: #eaf2ff;
-  --cloud-success: #16875c;
-  --cloud-success-soft: #e8f7f0;
+  --cloud-accent: var(--ky-accent);
+  --cloud-accent-hover: var(--ky-accent-deep);
+  --cloud-accent-active: var(--ky-accent-deep);
+  --cloud-accent-soft: var(--ky-accent-soft);
+  --cloud-success: var(--el-color-success);
+  --cloud-success-soft: var(--ky-success-soft);
   --cloud-warning: #b86109;
-  --cloud-warning-soft: #fff4df;
-  --cloud-error: #c73535;
-  --cloud-error-hover: #a92d2d;
-  --cloud-error-soft: #fff0f0;
+  --cloud-warning-soft: var(--ky-accent-soft);
+  --cloud-error: var(--el-color-danger);
+  --cloud-error-hover: var(--el-color-danger);
+  --cloud-error-soft: var(--ky-danger-soft);
   --cloud-info: #0f7490;
   --cloud-info-soft: #e8f7fb;
   --cloud-surface-rgb: 255, 255, 255;
@@ -917,8 +917,12 @@ onBeforeUnmount(() => {
 .cloud-workspace {
   display: grid;
   grid-template-columns: minmax(220px, 248px) minmax(0, 1fr);
+  /* 行高锁定为容器高度，否则表格 flex:1 时会被内容撑高、把整页顶出滚动 */
+  grid-template-rows: minmax(0, 1fr);
   min-width: 0;
-  min-height: calc(100vh - 196px);
+  /* 高度必须确定，min-height 只会被内容撑开，表格就会无限长 */
+  height: calc(100vh - 196px);
+  min-height: 420px;
   overflow: hidden;
   border: 1px solid var(--cloud-border);
   border-radius: 8px;
@@ -1000,6 +1004,7 @@ onBeforeUnmount(() => {
 .cloud-main {
   display: flex;
   min-width: 0;
+  min-height: 0;
   flex-direction: column;
 }
 

@@ -1056,7 +1056,7 @@ const renderRouteTrendChart = () => {
   routeTrendChart.setOption(
     {
       animationDuration: 200,
-      color: ['#2f6fed'],
+      color: ['#c4820e'],
       title: {
         left: 0,
         top: 0,
@@ -1095,22 +1095,22 @@ const renderRouteTrendChart = () => {
         boundaryGap: false,
         data: hasData ? points.map((item) => formatRouteTrendTime(item.at)) : [],
         axisLabel: {
-          color: '#6b7684'
+          color: '#8b8880'
         }
       },
       yAxis: {
         type: 'value',
         name: metricMeta.label,
         nameTextStyle: {
-          color: '#6b7684'
+          color: '#8b8880'
         },
         axisLabel: {
-          color: '#6b7684',
+          color: '#8b8880',
           formatter: (value) => formatTrendAxisValue(metric, value)
         },
         splitLine: {
           lineStyle: {
-            color: '#ebeff5'
+            color: '#efebe2'
           }
         }
       },
@@ -1123,7 +1123,7 @@ const renderRouteTrendChart = () => {
               top: 'middle',
               style: {
                 text: selected ? '当前时间范围内还没有采样点' : '先产生一些请求，这里才会出现趋势图',
-                fill: '#8a93a0',
+                fill: '#8b8880',
                 fontSize: 14
               }
             }
@@ -1489,16 +1489,16 @@ const parseGoroutineStates = (text) => {
 
 const stateColor = (state) => {
   const s = state.toLowerCase()
-  if (s === 'running') return '#2fb344'
-  if (s === 'runnable') return '#e6a23c'
-  if (s.includes('io')) return '#3a7bfd'
-  if (s === 'select') return '#8590a0'
-  if (s.includes('chan receive') || s.includes('chan send')) return '#f56c6c'
-  if (s.includes('semacquire')) return '#f04444'
+  if (s === 'running') return '#2f7a55'
+  if (s === 'runnable') return '#c4820e'
+  if (s.includes('io')) return '#c4820e'
+  if (s === 'select') return '#8b8880'
+  if (s.includes('chan receive') || s.includes('chan send')) return '#c0392b'
+  if (s.includes('semacquire')) return '#c0392b'
   if (s.includes('sleep') || s.includes('timer')) return '#9b59b6'
   if (s.includes('syscall')) return '#1abc9c'
-  if (s.includes('gc')) return '#e67e22'
-  return '#909399'
+  if (s.includes('gc')) return '#c4820e'
+  return '#8b8880'
 }
 
 const goroutineStates = computed(() => {
@@ -2154,19 +2154,19 @@ export default {
 
 <style lang="scss">
 .monitor-page {
-  --monitor-bg: #f4f7fb;
+  --monitor-bg: var(--ky-surface-2);
   --monitor-surface: #ffffff;
-  --monitor-surface-alt: #f8fafc;
-  --monitor-surface-hover: #f5f8fc;
-  --monitor-border: #e5eaf1;
+  --monitor-surface-alt: var(--ky-surface-2);
+  --monitor-surface-hover: var(--ky-surface-2);
+  --monitor-border: var(--ky-line);
   --monitor-text: #1f2937;
-  --monitor-text-secondary: #556070;
-  --monitor-text-tertiary: #8590a0;
-  --monitor-accent: #3a7bfd;
+  --monitor-text-secondary: var(--ky-text-2);
+  --monitor-text-tertiary: var(--ky-text-3);
+  --monitor-accent: var(--ky-accent);
   --monitor-accent-rgb: 58, 123, 253;
-  --monitor-success: #2fb344;
-  --monitor-warning: #e6a23c;
-  --monitor-error: #f04444;
+  --monitor-success: var(--el-color-success);
+  --monitor-warning: var(--ky-accent);
+  --monitor-error: var(--el-color-danger);
   --monitor-shadow-rgb: 31, 45, 61;
 
   display: flex;
@@ -2361,7 +2361,7 @@ export default {
 
 .title-block p {
   margin: 6px 0 0;
-  color: #707985;
+  color: var(--ky-text-3);
   font-size: 13px;
 }
 
@@ -2384,7 +2384,7 @@ export default {
   justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
-  color: #5a6470;
+  color: var(--ky-text-2);
 }
 
 .metric-row strong {
@@ -2393,7 +2393,7 @@ export default {
 
 .metric-note {
   margin-top: 8px;
-  color: #717b88;
+  color: var(--ky-text-3);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -2414,7 +2414,7 @@ export default {
 }
 
 .mini-bar-item {
-  background: #f7f9fc;
+  background: var(--ky-surface-2);
   border-radius: 10px;
   padding: 8px;
 }
@@ -2422,7 +2422,7 @@ export default {
 .mini-bar-item span {
   display: block;
   margin-bottom: 6px;
-  color: #66707d;
+  color: var(--ky-text-2);
   font-size: 12px;
 }
 
@@ -2541,7 +2541,7 @@ export default {
   display: grid;
   gap: 6px;
   margin-bottom: 10px;
-  color: #596473;
+  color: var(--ky-text-2);
 }
 
 .stack-box,
@@ -2549,7 +2549,7 @@ export default {
   margin: 0;
   padding: 12px;
   background: #0f1720;
-  color: #dfe7f1;
+  color: var(--ky-line);
   border-radius: 10px;
   overflow: auto;
   white-space: pre-wrap;
@@ -2569,9 +2569,9 @@ export default {
 
 .setting-item {
   padding: 14px 16px;
-  border: 1px solid #e8edf3;
+  border: 1px solid var(--ky-line);
   border-radius: 14px;
-  background: #fbfcfe;
+  background: var(--ky-surface-2);
 }
 
 .setting-top {
@@ -2603,7 +2603,7 @@ export default {
 
 .setting-input-label {
   min-width: 72px;
-  color: #6b7684;
+  color: var(--ky-text-3);
   font-size: 12px;
 }
 
@@ -2620,7 +2620,7 @@ export default {
 }
 
 .setting-help {
-  color: #717b88;
+  color: var(--ky-text-3);
   font-size: 12px;
   line-height: 1.5;
   margin-top: 4px;
@@ -2631,7 +2631,7 @@ export default {
   align-items: center;
   gap: 10px;
   margin-bottom: 12px;
-  color: #6b7684;
+  color: var(--ky-text-3);
 }
 
 .readable-summary {
@@ -2654,8 +2654,8 @@ export default {
 .goroutine-states {
   margin-bottom: 14px;
   padding: 14px;
-  background: #f8fafc;
-  border: 1px solid #e5eaf1;
+  background: var(--ky-surface-2);
+  border: 1px solid var(--ky-line);
   border-radius: 10px;
 }
 .gs-grid {
@@ -2673,7 +2673,7 @@ export default {
   align-items: center;
   gap: 6px;
   font-size: 12px;
-  color: #556070;
+  color: var(--ky-text-2);
   flex-shrink: 0;
 }
 .gs-dot {
@@ -2705,7 +2705,7 @@ export default {
 .notes-list {
   margin: 16px 0 0;
   padding-left: 18px;
-  color: #5e6976;
+  color: var(--ky-text-2);
   font-size: 12px;
   line-height: 1.7;
 }
@@ -2713,7 +2713,7 @@ export default {
 .mysql-slow-log-path {
   font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
   font-size: 12px;
-  color: #3a7bfd;
+  color: var(--ky-accent);
   word-break: break-all;
 }
 
@@ -2723,20 +2723,20 @@ export default {
 }
 
 .mysql-time-warning {
-  color: #e6a23c;
+  color: var(--ky-accent);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .mysql-time-danger {
-  color: #f04444;
+  color: var(--el-color-danger);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .mysql-advice {
   margin-left: 6px;
-  color: #5e6976;
+  color: var(--ky-text-2);
   font-size: 12px;
 }
 

@@ -112,21 +112,21 @@ const on节点菜单 = (命令: string, data: 分类树节点) => {
   padding: 0 10px;
   border-radius: 6px;
   cursor: pointer;
-  color: #606266;
+  color: var(--ky-text-2);
   user-select: none;
 
   &:hover {
-    background: #f5f7fa;
+    background: var(--ky-surface-2);
   }
 }
 
 .固定项_选中 {
-  background: #ecf5ff;
-  color: #409eff;
+  background: var(--ky-accent-soft);
+  color: var(--ky-accent);
   font-weight: 600;
 
   &:hover {
-    background: #ecf5ff;
+    background: var(--ky-accent-soft);
   }
 }
 
@@ -144,11 +144,11 @@ const on节点菜单 = (命令: string, data: 分类树节点) => {
     }
 
     .el-tree-node.is-current > .el-tree-node__content {
-      background: #ecf5ff;
-      color: #409eff;
+      background: var(--ky-accent-soft);
+      color: var(--ky-accent);
 
       .数量徽标 {
-        background: #409eff;
+        background: var(--ky-accent);
       }
     }
   }
@@ -180,7 +180,7 @@ const on节点菜单 = (命令: string, data: 分类树节点) => {
 }
 
 .数量徽标 {
-  background: #c0c4cc;
+  background: var(--el-text-color-placeholder);
   color: #fff;
   border-radius: 10px;
   font-size: 12px;
@@ -193,18 +193,18 @@ const on节点菜单 = (命令: string, data: 分类树节点) => {
 .节点菜单 {
   opacity: 0; //hover 节点时才显示
   font-size: 15px;
-  color: #909399;
+  color: var(--ky-text-3);
   cursor: pointer;
   flex-shrink: 0;
   transition: opacity 0.15s;
 
   &:hover {
-    color: #409eff;
+    color: var(--ky-accent);
   }
 }
 
 .侧栏底部 {
   padding-top: 8px;
-  border-top: 1px solid #ebeef5;
+  border-top: 1px solid var(--ky-line-soft);
 }
 </style>

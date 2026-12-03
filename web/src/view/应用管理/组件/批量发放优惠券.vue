@@ -206,18 +206,18 @@ onMounted(on读取优惠券列表)
 <style scoped lang="scss">
 .coupon-grant-dialog { padding: 0 8px; }
 .grant-form { margin-top: 18px; }
-.selected-summary { color: #606266; line-height: 32px; }
-.selected-summary strong { color: #018d71; font-size: 20px; }
-.user-preview { margin-top: 8px; padding: 8px; border: 1px solid #d9eee8; border-radius: 8px; background: #f8fbfa; }
+.selected-summary { color: var(--ky-text-2); line-height: 32px; }
+.selected-summary strong { color: var(--el-color-success); font-size: 20px; }
+.user-preview { margin-top: 8px; padding: 8px; border: 1px solid var(--ky-success-soft); border-radius: 8px; background: var(--ky-success-soft); }
 .user-tag { margin: 4px; }
 .coupon-select { width: 100%; }
 .coupon-option { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: 100%; }
-.coupon-option strong { color: #173b33; }
+.coupon-option strong { color: var(--el-color-success); }
 .coupon-rule { display: block; margin-top: 3px; color: #6a847d; font-size: 12px; }
-.coupon-stock { flex: 0 0 auto; color: #909399; font-size: 12px; }
-.rule-preview { width: 100%; padding: 12px 14px; border: 1px solid #d9eee8; border-radius: 8px; background: linear-gradient(100deg, #effcf7, #fff); }
-.rule-title { color: #173b33; font-weight: 700; }
-.rule-text { margin-top: 5px; color: #018d71; }
-.rule-note { margin-top: 7px; color: #909399; font-size: 12px; line-height: 1.7; }
+.coupon-stock { flex: 0 0 auto; color: var(--ky-text-3); font-size: 12px; }
+.rule-preview { width: 100%; padding: 12px 14px; border: 1px solid var(--ky-success-soft); border-radius: 8px; background: linear-gradient(100deg, var(--ky-success-soft), #fff); }
+.rule-title { color: var(--el-color-success); font-weight: 700; }
+.rule-text { margin-top: 5px; color: var(--el-color-success); }
+.rule-note { margin-top: 7px; color: var(--ky-text-3); font-size: 12px; line-height: 1.7; }
 .dialog-footer { display: flex; justify-content: flex-end; gap: 10px; }
 </style>

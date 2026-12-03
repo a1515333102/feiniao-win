@@ -72,7 +72,7 @@ const on确定按钮被点击 = async (formEl: FormInstance | undefined) => {
 .最底层div {
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {

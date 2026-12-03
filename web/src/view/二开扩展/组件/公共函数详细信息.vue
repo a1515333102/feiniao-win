@@ -428,7 +428,7 @@ const onAi编辑表单 = (fields: Record<string, any>) => {
     min-width: 0;
     width: 0;
     overflow: hidden;
-    border-right: 1px solid #e4e7ed;
+    border-right: 1px solid var(--ky-line);
 
     .cm-editor {
       width: 100%;

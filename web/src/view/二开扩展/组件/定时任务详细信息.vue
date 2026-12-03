@@ -18,7 +18,7 @@
               :active-value="1"
               :inactive-value="2"
               v-model="data.Status"
-              style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+              style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
               inline-prompt
               active-text="启用"
               inactive-text="停用"
@@ -29,7 +29,7 @@
               :active-value="1"
               :inactive-value="2"
               v-model="data.IsLog"
-              style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+              style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
               inline-prompt
               active-text="写出"
               inactive-text="忽略"

@@ -212,7 +212,7 @@ const onSubmit = async() => {
       }
       .init_p {
         margin-top: 20px;
-        color: #777777;
+        color: var(--ky-text-3);
       }
       .init_btn {
         margin-top: 20px;

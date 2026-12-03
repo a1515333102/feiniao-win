@@ -15,7 +15,7 @@
         <el-form-item v-if="Props.id==0" label="活动类型" prop="promotionType" style="width: 90%">
           <el-radio-group
               v-model="data.promotionType"
-              text-color="#626aef"
+              text-color="var(--ky-accent)"
               fill="rgb(239, 240, 253)"
               @change="on活动类型改变"
           >

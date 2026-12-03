@@ -24,7 +24,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-button icon="Plus" type="primary" style="margin: 8px 8px 8px; width: 65px"
                    @click="on对话框详细信息打开('')">
           新增
@@ -64,7 +64,7 @@
                 @header-dragend="on表格列宽被改变"
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="Name" label="变量名" width="120"/>
         <el-table-column prop="Type" label="变量类型" width="100">
@@ -88,15 +88,15 @@
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" :width="2*85">
           <template #default="scope">
             <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Name)"
-                       style="color:#79bbff">
-              <el-icon color="#79bbff" class="no-inherit">
+                       style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" class="no-inherit">
                 <Edit/>
               </el-icon>
               编辑
             </el-button>
             <el-button link type="primary" size="default" @click="on单个删除(scope.row.Name)"
-                       style="color:#f56d6d">
-              <el-icon color="#f56d6d" class="no-inherit">
+                       style="color:var(--el-color-danger)">
+              <el-icon color="var(--el-color-danger)" class="no-inherit">
                 <Delete/>
               </el-icon>
               删除
@@ -267,7 +267,7 @@ const onGetList = async () => {
 
 // table元素
 import {useTableHeight} from "@/composables/useTableHeight";
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(85)
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()
 const on表格列宽被改变 = (newWidth: any, oldWidth: any, columns: any, event: any) => {
   let 局_列宽数组: number[] =表格读取列宽数组(tableRef.value)
 
@@ -320,7 +320,7 @@ onBeforeUnmount(() => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -345,7 +345,7 @@ onBeforeUnmount(() => {
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -354,8 +354,8 @@ onBeforeUnmount(() => {
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -367,7 +367,7 @@ onBeforeUnmount(() => {
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -387,7 +387,7 @@ onBeforeUnmount(() => {
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -404,7 +404,7 @@ onBeforeUnmount(() => {
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -418,7 +418,7 @@ onBeforeUnmount(() => {
   padding: 7px 16px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }

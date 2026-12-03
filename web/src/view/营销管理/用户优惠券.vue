@@ -257,8 +257,8 @@ onMounted(async () => {
 </script>
 
 <style scoped lang="scss">
-.page { min-height: calc(100vh - 140px); padding: 16px; background: #f0f2f5; }
+.page { min-height: calc(100vh - 140px); padding: 16px; background: var(--ky-paper); }
 .panel { padding: 16px; margin-bottom: 14px; background: #fff; border-radius: 4px; }
-.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #909399; font-size: 13px; }
+.toolbar { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: var(--ky-text-3); font-size: 13px; }
 .pager { justify-content: flex-end; margin-top: 16px; }
 </style>

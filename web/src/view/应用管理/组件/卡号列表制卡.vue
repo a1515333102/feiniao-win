@@ -51,7 +51,7 @@
               :content="模板支持变量"
               placement="top"
           >
-            <el-button plain style="background: #68c23c;color: white" @click="格式化卡号内容(true)">重新格式化
+            <el-button plain style="background: var(--el-color-success);color: white" @click="格式化卡号内容(true)">重新格式化
             </el-button>
           </el-tooltip>
         </el-form-item>
@@ -63,7 +63,7 @@
           >
             <template #append>
               <div>
-                <el-button plain style="background: #73c0e7;color: white" @click="on保存模板内容">保存模板</el-button>
+                <el-button plain style="background: var(--ky-accent-5);color: white" @click="on保存模板内容">保存模板</el-button>
               </div>
             </template>
           </el-input>

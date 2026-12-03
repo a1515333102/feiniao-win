@@ -75,7 +75,7 @@ const setOptions = (data) => {
         name: '充值金额',
         type: 'bar',
         data: 金额倒序,
-        itemStyle: {color: '#67C23A', borderRadius: [0, 4, 4, 0]},
+        itemStyle: {color: '#2f7a55', borderRadius: [0, 4, 4, 0]},
         label: {
           show: !is移动端(),
           position: 'right',

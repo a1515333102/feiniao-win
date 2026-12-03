@@ -24,7 +24,7 @@
                   :inactive-value="2"
                   v-model="data.Status"
                   inline-prompt
-                  style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+                  style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
                   active-text="正常"
                   inactive-text="冻结"
               />

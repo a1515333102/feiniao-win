@@ -100,7 +100,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-button icon="Plus" type="primary"
                    style="margin: 8px 8px 8px;"
                    :style="{ width: is移动端() ? '15px' : '75px' }"
@@ -165,7 +165,7 @@
                 @header-dragend="on表格列宽被改变"
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="Id" label="Id" width="80"/>
         <el-table-column prop="Name" label="卡号" width="210" show-overflow-tooltip="">
@@ -193,7 +193,7 @@
                 :inactive-value="2"
                 v-model="scope.row.Status"
                 inline-prompt
-                style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+                style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
                 active-text="正常"
                 inactive-text="冻结"
                 @change="on冻结状态被改变(scope.$index,scope.row.Id,scope.row.Status)"
@@ -257,8 +257,8 @@
         <el-table-column prop="AdminNote" label="管理员备注" width="150" show-overflow-tooltip="">
           <template #default="scope">
             <el-button link type="primary" size="default"
-                       @click="on管理员备注被改变(scope.$index,scope.row.Id,scope.row.AdminNote)" style="color:#79bbff">
-              <el-icon color="#79bbff" size="18" class="管理员备注编辑">
+                       @click="on管理员备注被改变(scope.$index,scope.row.Id,scope.row.AdminNote)" style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" size="18" class="管理员备注编辑">
                 <Edit/>
               </el-icon>
             </el-button>
@@ -302,21 +302,21 @@
         </el-table-column>
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" width="140">
           <template #default="scope">
-            <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Id)" style="color:#79bbff">
-              <el-icon color="#79bbff" class="no-inherit">
+            <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Id)" style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" class="no-inherit">
                 <Edit/>
               </el-icon>
               编辑
             </el-button>
             <el-button link type="primary" size="default" v-if="scope.row.Num>0" @click="on单个追回(scope.row.Id)"
-                       style="color:#E6A23C">
-              <el-icon color="#E6A23C" class="no-inherit">
+                       style="color:var(--ky-accent)">
+              <el-icon color="var(--ky-accent)" class="no-inherit">
                 <RefreshLeft/>
               </el-icon>
               追回
             </el-button>
-            <!--            <el-button link type="primary" size="default" @click="on单个删除(scope.row.Id)" style="color:#f56d6d">-->
-            <!--              <el-icon color="#f56d6d" class="no-inherit">-->
+            <!--            <el-button link type="primary" size="default" @click="on单个删除(scope.row.Id)" style="color:var(--el-color-danger)">-->
+            <!--              <el-icon color="var(--el-color-danger)" class="no-inherit">-->
             <!--                <Delete/>-->
             <!--              </el-icon>-->
             <!--              删除-->
@@ -381,7 +381,7 @@ import KaEdit from "./组件/卡号详细信息.vue";
 import ChartData from "@/view/应用管理/组件/卡号列表图表抽屉.vue";
 import router from "@/router";
 import {useTableHeight} from "@/composables/useTableHeight";
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(60)// 表格实例,表格高度,更新表格高度
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()// 表格实例,表格高度,更新表格高度
 const is图表分析抽屉可见 = ref(false)
 const is更多筛选 = ref(false)
 const on图表分析被点击 = () => {
@@ -781,7 +781,7 @@ const on跳转卡类列表 = (AppId: Number) => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -806,7 +806,7 @@ const on跳转卡类列表 = (AppId: Number) => {
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -815,8 +815,8 @@ const on跳转卡类列表 = (AppId: Number) => {
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -828,7 +828,7 @@ const on跳转卡类列表 = (AppId: Number) => {
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -848,7 +848,7 @@ const on跳转卡类列表 = (AppId: Number) => {
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -865,7 +865,7 @@ const on跳转卡类列表 = (AppId: Number) => {
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -879,7 +879,7 @@ const on跳转卡类列表 = (AppId: Number) => {
   padding: 7px 16px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }

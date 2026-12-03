@@ -91,7 +91,7 @@ onMounted(loadConfig)
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 .内容div {
   min-height: 20%;
@@ -108,7 +108,7 @@ onMounted(loadConfig)
 .page-title {
   font-size: 15px;
   font-weight: 600;
-  color: #303133;
+  color: var(--ky-text);
 }
 .setting-form {
   max-width: 720px;

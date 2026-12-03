@@ -16,7 +16,7 @@
     <!-- 消息列表 -->
     <div class="ai-messages" ref="messagesRef">
       <div v-if="chatMessages.length === 0" class="ai-empty">
-        <el-icon :size="32" color="#c0c4cc"><ChatDotRound/></el-icon>
+        <el-icon :size="32" color="var(--el-text-color-placeholder)"><ChatDotRound/></el-icon>
         <p>输入需求，AI帮你写公共函数代码</p>
         <p class="ai-empty-sub">AI可读取/编辑表单字段，直接操作页面</p>
         <div class="ai-quick-actions">
@@ -427,7 +427,7 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   height: 100%;
-  border-left: 1px solid #e4e7ed;
+  border-left: 1px solid var(--ky-line);
   background: #fff;
 }
 
@@ -436,14 +436,14 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: center;
   padding: 8px 12px;
-  border-bottom: 1px solid #e4e7ed;
-  background: #fafafa;
+  border-bottom: 1px solid var(--ky-line);
+  background: var(--ky-surface-2);
 }
 
 .ai-title {
   font-weight: 600;
   font-size: 14px;
-  color: #303133;
+  color: var(--ky-text);
 }
 
 .ai-header-actions {
@@ -454,8 +454,8 @@ onBeforeUnmount(() => {
 .ai-icon-btn {
   cursor: pointer;
   font-size: 16px;
-  color: #606266;
-  &:hover { color: #409eff; }
+  color: var(--ky-text-2);
+  &:hover { color: var(--ky-accent); }
 }
 
 .ai-messages {
@@ -470,9 +470,9 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   height: 100%;
-  color: #909399;
+  color: var(--ky-text-3);
   p { margin: 8px 0 0; font-size: 13px; }
-  .ai-empty-sub { font-size: 11px; color: #c0c4cc; margin-top: 2px; }
+  .ai-empty-sub { font-size: 11px; color: var(--el-text-color-placeholder); margin-top: 2px; }
 }
 
 .ai-quick-actions {
@@ -486,7 +486,7 @@ onBeforeUnmount(() => {
 .ai-quick-tag {
   cursor: pointer;
   font-size: 12px;
-  &:hover { color: #409eff; border-color: #409eff; }
+  &:hover { color: var(--ky-accent); border-color: var(--ky-accent); }
 }
 
 .ai-message {
@@ -497,23 +497,23 @@ onBeforeUnmount(() => {
 
 .ai-message-user {
   flex-direction: row-reverse;
-  .ai-message-role { background: #409eff; color: #fff; }
+  .ai-message-role { background: var(--ky-accent); color: #fff; }
   .ai-message-content { align-items: flex-end; }
-  .ai-message-text { background: #ecf5ff; border-color: #d9ecff; }
+  .ai-message-text { background: var(--ky-accent-soft); border-color: var(--ky-accent-soft); }
 }
 
 .ai-message-assistant {
-  .ai-message-role { background: #67c23a; color: #fff; }
+  .ai-message-role { background: var(--el-color-success); color: #fff; }
   .ai-message-content { align-items: flex-start; }
-  .ai-message-text { background: #f0f9eb; border-color: #e1f3d8; }
+  .ai-message-text { background: var(--ky-success-soft); border-color: var(--ky-success-soft); }
 }
 
 .ai-message-tool {
   width: 100%;
   .ai-tool-header { margin-bottom: 4px; }
   .ai-tool-result {
-    background: #fafafa;
-    border-color: #e4e7ed;
+    background: var(--ky-surface-2);
+    border-color: var(--ky-line);
     max-height: 150px;
     overflow-y: auto;
     font-size: 11px;
@@ -521,7 +521,7 @@ onBeforeUnmount(() => {
 }
 
 .ai-message-tool-running {
-  .ai-message-role { background: #e6a23c; color: #fff; }
+  .ai-message-role { background: var(--ky-accent); color: #fff; }
   .ai-message-content { align-items: flex-start; }
 }
 
@@ -530,11 +530,11 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 6px;
   padding: 6px 10px;
-  background: #fdf6ec;
-  border: 1px solid #faecd8;
+  background: var(--ky-accent-soft);
+  border: 1px solid var(--ky-accent-soft);
   border-radius: 6px;
   font-size: 12px;
-  color: #e6a23c;
+  color: var(--ky-accent);
 }
 
 .ai-message-role {
@@ -573,7 +573,7 @@ onBeforeUnmount(() => {
 
 .ai-cursor {
   animation: blink 1s infinite;
-  color: #409eff;
+  color: var(--ky-accent);
 }
 
 @keyframes blink {
@@ -583,12 +583,12 @@ onBeforeUnmount(() => {
 
 .ai-snapshots {
   padding: 4px 12px;
-  border-top: 1px solid #e4e7ed;
-  background: #fafafa;
+  border-top: 1px solid var(--ky-line);
+  background: var(--ky-surface-2);
 }
 
 .ai-snapshot-list {
-  .ai-snapshot-title { font-size: 13px; margin-bottom: 8px; color: #606266; }
+  .ai-snapshot-title { font-size: 13px; margin-bottom: 8px; color: var(--ky-text-2); }
 }
 
 .ai-snapshot-item {
@@ -596,14 +596,14 @@ onBeforeUnmount(() => {
   justify-content: space-between;
   align-items: center;
   padding: 4px 0;
-  border-bottom: 1px solid #f0f0f0;
-  .ai-snapshot-time { font-size: 12px; color: #909399; }
+  border-bottom: 1px solid var(--ky-line-soft);
+  .ai-snapshot-time { font-size: 12px; color: var(--ky-text-3); }
 }
 
 .ai-input-area {
   padding: 8px;
-  border-top: 1px solid #e4e7ed;
-  background: #fafafa;
+  border-top: 1px solid var(--ky-line);
+  background: var(--ky-surface-2);
 }
 
 .ai-input-footer {
@@ -620,6 +620,6 @@ onBeforeUnmount(() => {
 
 .ai-hint {
   font-size: 11px;
-  color: #c0c4cc;
+  color: var(--el-text-color-placeholder);
 }
 </style>

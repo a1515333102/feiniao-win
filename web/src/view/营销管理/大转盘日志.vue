@@ -46,7 +46,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-popconfirm title="确定删除勾选记录?" width="200"
                        @confirm="on批量删除" confirm-button-text="确定"
                        cancel-button-text="取消">
@@ -73,7 +73,7 @@
                 @header-dragend="on表格列宽被改变"
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="id" label="Id" width="80"/>
         <el-table-column prop="name" label="用户名" width="160" show-overflow-tooltip=""/>
@@ -238,7 +238,7 @@ const onGetList = async () => {
 
 import {useTableHeight} from "@/composables/useTableHeight";
 
-const {tableRef, tableHeight} = useTableHeight(85)
+const {tableRef, tableHeight} = useTableHeight()
 const on表格列宽被改变 = (newWidth: any, oldWidth: any, columns: any, event: any) => {
   let 局_列宽数组: number[] = 表格读取列宽数组(tableRef.value)
   localStorage.setItem('列宽_大转盘日志', JSON.stringify(局_列宽数组));
@@ -307,7 +307,7 @@ const 数组_日志预选日期 = [{
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -336,8 +336,8 @@ const 数组_日志预选日期 = [{
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -346,7 +346,7 @@ const 数组_日志预选日期 = [{
     margin-left: 10px;
     padding: 5px;
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     speak: none;
     font-style: normal;
     font-variant: normal;

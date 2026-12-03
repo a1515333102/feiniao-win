@@ -30,7 +30,7 @@
                   placement="top"
                   cancel-button-text=" "
                   width="30%"
-                  icon-color="#626AEF"
+                  icon-color="var(--ky-accent)"
                   title="一行一个,格式使用[1.2.5],大版本号.小版本号.编译版本号,第一行为最新版本,后面为可用版本,各版本号末尾支持通配符[*]通配0-9,推荐自动更新只判断提示大小版本号,主动更新才判断检测编译版本号,非可用版本,强制更新"
                   @confirm="on打开版本信息详细描述"
               >
@@ -84,7 +84,7 @@
                       content="上传文件"
                       placement="top-start"
                   >
-                    <el-icon @click="is显示上传界面=true" size="24" color="#409EFC" class="复制按钮 no-inherit">
+                    <el-icon @click="is显示上传界面=true" size="24" color="var(--ky-accent)" class="复制按钮 no-inherit">
                       <UploadFilled/>
                     </el-icon>
                   </el-tooltip>
@@ -249,7 +249,7 @@
             </el-tab-pane>
             <el-tab-pane label="安全设置" name="安全设置">
               <el-form-item label="用户Api地址" prop="AppWeb">
-                <el-input v-model="data.AppWeb" class="只读编辑框" readonly="readonly" style="background: #889aa4">
+                <el-input v-model="data.AppWeb" class="只读编辑框" readonly="readonly" style="background: var(--ky-text-3)">
 
                   <template #prepend>
                     {{ SerVerUrl }}
@@ -344,7 +344,7 @@
                 <el-tooltip content="封包时间戳校验,超过后报错封包超时,0不校验"
                             effect="dark"
                             placement="top">
-                  <el-icon size="24" color="#409EFC" class="no-inherit">
+                  <el-icon size="24" color="var(--ky-accent)" class="no-inherit">
                     <QuestionFilled/>
                   </el-icon>
                 </el-tooltip>
@@ -378,7 +378,7 @@
                     <el-tooltip content="超过时间没调用接口或心跳的的在线Token,自动注销在线状态"
                                 effect="dark"
                                 placement="top">
-                      <el-icon size="24" color="#409EFC" class="no-inherit">
+                      <el-icon size="24" color="var(--ky-accent)" class="no-inherit">
                         <QuestionFilled/>
                       </el-icon>
                     </el-tooltip>
@@ -476,7 +476,7 @@
                           :content="data.Sort>100?'取消':'置顶'"
                           placement="top-start"
                       >
-                        <el-icon size="24" :color="data.Sort>100?'#409EFC':'#556375'" class="no-inherit">
+                        <el-icon size="24" :color="data.Sort>100?'var(--ky-accent)':'var(--ky-text-2)'" class="no-inherit">
                           <Star/>
                         </el-icon>
                       </el-tooltip>
@@ -633,7 +633,7 @@
                       v-model="dataWebUser.captchaReg"
                       class="ml-2"
                       inline-prompt
-                      style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+                      style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
                       active-text="开启"
                       inactive-text="关闭"
                   />
@@ -646,7 +646,7 @@
                       v-model="dataWebUser.captchaSendSms"
                       class="ml-2"
                       inline-prompt
-                      style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+                      style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
                       active-text="开启"
                       inactive-text="关闭"
                   />
@@ -667,12 +667,12 @@
                       v-model="dataWebUser.agentOnlyOrder"
                       class="ml-2"
                       inline-prompt
-                      style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+                      style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
                       active-text="开启"
                       inactive-text="关闭"
                   />
                   <el-tooltip  v-if="!is移动端()"   content="有归属代理才可以购卡,防止用户中心,注册就充值,未在客户端置代理标识,导致代理无分成的问题">
-                    <el-icon size="24" color="#73C0E7FF"  >
+                    <el-icon size="24" color="var(--ky-accent-5)"  >
                       <QuestionFilled/>
                     </el-icon>
                   </el-tooltip>
@@ -683,7 +683,7 @@
                     <el-option label="非强制启用" :value="1"/>
                   </el-select>
                   <el-tooltip  v-if="!is移动端()"   content="不启用:用户中心不显示实名认证信息,该应用调用实名认证接口直接报错应用未启用实名;非强制启用:用户中心正常显示实名认证功能,用户可自愿实名(强制启用为预留选项,暂未开放)">
-                    <el-icon size="24" color="#73C0E7FF"  >
+                    <el-icon size="24" color="var(--ky-accent-5)"  >
                       <QuestionFilled/>
                     </el-icon>
                   </el-tooltip>
@@ -1278,7 +1278,7 @@ const on对话框上传界面关闭 = (is重新读取: boolean) => {
 .重置密钥 {
   margin: 0;
 
-  color: #606266;
+  color: var(--ky-text-2);
   float: right;
   padding: 0;
 
@@ -1290,7 +1290,7 @@ const on对话框上传界面关闭 = (is重新读取: boolean) => {
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -1308,7 +1308,7 @@ const on对话框上传界面关闭 = (is重新读取: boolean) => {
   min-height: 20%;
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f2f6fc;
+  background: var(--ky-surface-2);
 }
 
 .input-container {

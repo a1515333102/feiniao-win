@@ -7,8 +7,8 @@
         style="width: 100%;min-height: 200px;z-index:99;position:absolute"
     >
     </div>
-    <!--这里是放置按钮让其显示在最前面-->
-    <div style="padding-left: 120px; z-index:999;float:left;position:absolute">
+    <!-- 单位切换：贴右上角，与页面图表标题同一行，不再给图内标题预留 120px 缩进 -->
+    <div class="chart-switch">
       <el-radio-group v-model="图表时间单位" size="small" @change="on读取图表数据">
         <el-radio-button :value="1">单位(日)</el-radio-button>
         <el-radio-button :value="2">单位(月)</el-radio-button>
@@ -43,26 +43,24 @@ const setOptions = (单位, 本周期数据, 上周期数据) => {
   let legendData = []
 
   if (本周期数据 && 本周期数据.length >= 1) {
-    series.push({ name: 单位 === 2 ? '本月注册' : '本周注册', type: 'line', data: 本周期数据[0].data, smooth: true, itemStyle: { color: '#409eff' }, lineStyle: { width: 2 } })
+    series.push({ name: 单位 === 2 ? '本月注册' : '本周注册', type: 'line', data: 本周期数据[0].data, smooth: true, itemStyle: { color: '#c4820e' }, lineStyle: { width: 2 } })
     legendData.push(单位 === 2 ? '本月注册' : '本周注册')
   }
   if (上周期数据 && 上周期数据.length >= 1) {
-    series.push({ name: 单位 === 2 ? '上月注册' : '上周注册', type: 'line', data: 上周期数据[0].data, smooth: true, itemStyle: { color: '#a0cfff' }, lineStyle: { width: 2, type: 'dashed' } })
+    series.push({ name: 单位 === 2 ? '上月注册' : '上周注册', type: 'line', data: 上周期数据[0].data, smooth: true, itemStyle: { color: '#e6c896' }, lineStyle: { width: 2, type: 'dashed' } })
     legendData.push(单位 === 2 ? '上月注册' : '上周注册')
   }
   if (本周期数据 && 本周期数据.length >= 2) {
-    series.push({ name: 单位 === 2 ? '本月登录' : '本周登录', type: 'line', data: 本周期数据[1].data, smooth: true, itemStyle: { color: '#67c23a' }, lineStyle: { width: 2 } })
+    series.push({ name: 单位 === 2 ? '本月登录' : '本周登录', type: 'line', data: 本周期数据[1].data, smooth: true, itemStyle: { color: '#1b2024' }, lineStyle: { width: 2 } })
     legendData.push(单位 === 2 ? '本月登录' : '本周登录')
   }
   if (上周期数据 && 上周期数据.length >= 2) {
-    series.push({ name: 单位 === 2 ? '上月登录' : '上周登录', type: 'line', data: 上周期数据[1].data, smooth: true, itemStyle: { color: '#b3e19d' }, lineStyle: { width: 2, type: 'dashed' } })
+    series.push({ name: 单位 === 2 ? '上月登录' : '上周登录', type: 'line', data: 上周期数据[1].data, smooth: true, itemStyle: { color: '#a8b0b6' }, lineStyle: { width: 2, type: 'dashed' } })
     legendData.push(单位 === 2 ? '上月登录' : '上周登录')
   }
 
   let 图数据 = {
-    title: {
-      text: '用户统计'
-    },
+    // 标题由页面级 chart__head 承担，图内不再重复
     tooltip: {
       trigger: 'axis',
       axisPointer: {
@@ -145,33 +143,50 @@ const on读取图表数据 = async () => {
 onMounted(async () => {
   await nextTick()
   initChart()
+  开始观察图表尺寸()
   await on读取图表数据()
 })
 
 onUnmounted(() => {
+  停止观察图表尺寸()
   if (!chart.value) {
     return
   }
   chart.value.dispose()
   chart.value = null
 })
-window.onresize = function () {
-  if (chart.value){
-    chart.value.resize();
-  }
+/* 容器尺寸一变就重绘：折叠侧栏、切标签、窗口缩放都能跟上，且不再抢 window.onresize */
+let 图表尺寸观察器 = null
+const 开始观察图表尺寸 = () => {
+  if (!chart.value || 图表尺寸观察器) return
+  const 容器 = chart.value.getDom()
+  图表尺寸观察器 = new ResizeObserver(() => {
+    if (chart.value && 容器.clientWidth > 0) {
+      chart.value.resize()
+    }
+  })
+  图表尺寸观察器.observe(容器)
+}
+const 停止观察图表尺寸 = () => {
+  图表尺寸观察器?.disconnect()
+  图表尺寸观察器 = null
 }
 </script>
 <style lang="scss" scoped>
 .dashboard-line-box {
   .dashboard-line {
-    background-color: #fff;
+    /* 透明底：图表直接坐在页面纸面上，不要自成一块白卡片 */
+    background-color: transparent;
     height: 360px;
     width: 100%;
   }
 
-  .dashboard-line-title {
-    font-weight: 600;
-    margin-bottom: 12px;
+  /* 单位切换：抬到图表容器上沿之上，与页面里的章节编号同一行 */
+  .chart-switch {
+    position: absolute;
+    top: -32px;
+    right: 0;
+    z-index: 999;
   }
 }
 </style>

@@ -19,7 +19,7 @@
       </el-form-item>
       <el-form-item label="响应超时">
         <el-input-number v-model="data.TimeoutSec" :min="1" :max="600"/>
-        <span style="margin-left: 8px; color: #909399; font-size: 12px">秒,只限制到业务响应头,流式响应不受限</span>
+        <span style="margin-left: 8px; color: var(--ky-text-3); font-size: 12px">秒,只限制到业务响应头,流式响应不受限</span>
       </el-form-item>
       <el-form-item label="Secret" prop="Secret">
         <el-input v-model.trim="data.Secret" type="textarea" :rows="2"
@@ -28,7 +28,7 @@
             <el-button @click="on随机生成">随机生成</el-button>
           </template>
         </el-input>
-        <div style="font-size: 12px; color: #909399; line-height: 1.5">
+        <div style="font-size: 12px; color: var(--ky-text-3); line-height: 1.5">
           每个网关独立密钥,严禁多网关共用;修改后请同步更新业务服务器的验签密钥
         </div>
       </el-form-item>

@@ -40,7 +40,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-popconfirm title="确定删除勾选任务类型?" width="200" @confirm="on批量删除" confirm-button-text="确定"
                        cancel-button-text="取消">
           <template #reference>
@@ -83,7 +83,7 @@
                 @header-dragend="on表格列宽被改变"
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="UUID" label="Uuid" width="120" show-overflow-tooltip="">
           <template #default="scope">
@@ -153,8 +153,8 @@
         </el-table-column>
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" width="140">
           <template #default="scope">
-            <el-button link type="primary" size="default" @click="on单个删除(scope.row.uuid)" style="color:#f56d6d">
-              <el-icon color="#f56d6d" class="no-inherit">
+            <el-button link type="primary" size="default" @click="on单个删除(scope.row.uuid)" style="color:var(--el-color-danger)">
+              <el-icon color="var(--el-color-danger)" class="no-inherit">
                 <Delete/>
               </el-icon>
               删除
@@ -217,7 +217,7 @@ import {SaveInfoSMS} from "@/api/系统设置api";
 // table元素
 import {useTableHeight} from "@/composables/useTableHeight";
 import ChartData from "@/view/应用管理/组件/任务池数据图表抽屉.vue";
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(85)
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()
 const 状态列表 = ["", "已创建", "处理中", "成功", "失败"]
 
 const 计算进度条 =   (TimeStart: number) => {
@@ -407,7 +407,7 @@ const is图表分析抽屉可见 = ref(false)
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -432,7 +432,7 @@ const is图表分析抽屉可见 = ref(false)
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -441,8 +441,8 @@ const is图表分析抽屉可见 = ref(false)
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -454,7 +454,7 @@ const is图表分析抽屉可见 = ref(false)
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -474,7 +474,7 @@ const is图表分析抽屉可见 = ref(false)
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -491,7 +491,7 @@ const is图表分析抽屉可见 = ref(false)
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -505,7 +505,7 @@ const is图表分析抽屉可见 = ref(false)
   padding: 7px 16px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }

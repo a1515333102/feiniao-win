@@ -51,7 +51,7 @@ const setOptions = (data) => {
         name: '订单数',
         type: 'bar',
         data: 单数,
-        itemStyle: {color: '#409EFF'},
+        itemStyle: {color: '#c4820e'},
         label: {show: true, position: 'top', fontSize: 10}
       },
       {
@@ -59,7 +59,7 @@ const setOptions = (data) => {
         type: 'bar',
         yAxisIndex: 1,
         data: 金额,
-        itemStyle: {color: '#E6A23C'},
+        itemStyle: {color: '#c4820e'},
         label: {show: true, position: 'top', fontSize: 10, formatter: (p) => Number(p.value || 0).toLocaleString('zh-CN')}
       }
     ]

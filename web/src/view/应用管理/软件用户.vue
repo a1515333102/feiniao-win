@@ -78,7 +78,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-button icon="Plus" type="primary" style="margin: 8px 8px 8px; width: 65px" @click="on对话框详细信息打开(0)">
           新增
         </el-button>
@@ -100,7 +100,7 @@
               <el-icon v-if="is移动端()">
                 <More/>
               </el-icon>
-              <span v-else style="display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:5px 10px;border:1px solid rgb(235,238,245);border-radius:4px;cursor:pointer;font-size:14px;color:#606266;white-space:nowrap;">
+              <span v-else style="display:inline-flex;align-items:center;gap:4px;margin-left:10px;padding:5px 10px;border:1px solid rgb(235,238,245);border-radius:4px;cursor:pointer;font-size:14px;color:var(--ky-text-2);white-space:nowrap;">
                 <el-icon style="margin:0!important;border:none!important;padding:0!important;font-size:14px;"><More/></el-icon>
                 <span>更多功能</span>
               </span>
@@ -163,7 +163,7 @@
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
                 @sort-change="on排序被改变"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="Uid" label="Uid" width="80" sortable="custom"/>
         <!--        <el-table-column prop="Uid" label="用户id" width="100"/>-->
@@ -193,7 +193,7 @@
                 :inactive-value="2"
                 v-model="scope.row.status"
                 inline-prompt
-                style="--el-switch-on-color: #13ce66; --el-switch-off-color: #ff4949"
+                style="--el-switch-on-color: var(--el-color-success); --el-switch-off-color: var(--el-color-danger)"
                 active-text="正常"
                 inactive-text="冻结"
                 @change="on冻结状态被改变(scope.$index,scope.row.Id,scope.row.status)"
@@ -221,8 +221,8 @@
         <el-table-column prop="Note" label="软件用户备注" show-overflow-tooltip="">
           <template #default="scope">
             <el-button link type="primary" size="default"
-                       @click="on软件用户备注被改变(scope.$index,scope.row.Id,scope.row.Note)" style="color:#79bbff">
-              <el-icon color="#79bbff" size="18" class="管理员备注编辑">
+                       @click="on软件用户备注被改变(scope.$index,scope.row.Id,scope.row.Note)" style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" size="18" class="管理员备注编辑">
                 <Edit/>
               </el-icon>
             </el-button>
@@ -257,14 +257,14 @@
         </el-table-column>
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" width="80">
           <template #default="scope">
-            <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Id)" style="color:#79bbff">
-              <el-icon color="#79bbff" class="no-inherit">
+            <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Id)" style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" class="no-inherit">
                 <Edit/>
               </el-icon>
               编辑
             </el-button>
-            <!--            <el-button link type="primary" size="default" @click="on单个删除(scope.row.Id)" style="color:#f56d6d">-->
-            <!--              <el-icon color="#f56d6d" class="no-inherit">-->
+            <!--            <el-button link type="primary" size="default" @click="on单个删除(scope.row.Id)" style="color:var(--el-color-danger)">-->
+            <!--              <el-icon color="var(--el-color-danger)" class="no-inherit">-->
             <!--                <Delete/>-->
             <!--              </el-icon>-->
             <!--              删除-->
@@ -770,7 +770,7 @@ const onGetAppIdNameList = async () => {
 import {useTableHeight} from "@/composables/useTableHeight";
 import {SetPayOrderNote} from "@/api/支付充值订单api";
 
-const {tableRef, tableHeight, updateTableHeight} = useTableHeight(85)
+const {tableRef, tableHeight, updateTableHeight} = useTableHeight()
 const on表格列宽被改变 = (newWidth: any, oldWidth: any, columns: any, event: any) => {
   let 局_列宽数组: number[] = 表格读取列宽数组(tableRef.value)
 
@@ -939,7 +939,7 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -963,7 +963,7 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -972,8 +972,8 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -985,7 +985,7 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -1005,7 +1005,7 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -1022,7 +1022,7 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -1037,7 +1037,7 @@ const on软件用户备注被改变 = async (表项索引: number, AppUserId: nu
   padding: 7px 16px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }

@@ -26,7 +26,7 @@
         style="width: 100%; white-space: pre-wrap;"
         :max-height="tableHeight"
         highlight-current-row
-        :header-cell-style="{ background: '#FAFAFAFF', color: '#606266' }"
+        :header-cell-style="{ background: 'var(--ky-surface-2)', color: 'var(--ky-text-2)' }"
       >
         <el-table-column prop="Id" label="ID" width="80" />
         <el-table-column prop="OrderNo" label="提现单号" width="190" show-overflow-tooltip />
@@ -78,7 +78,7 @@ import { useTableHeight } from '@/composables/useTableHeight'
 const loading = ref(false)
 const data = reactive({ list: [], count: 0 })
 const search = reactive({ page: 1, size: 10, uid: 0, orderNo: '', keywords: '' })
-const { tableRef, tableHeight } = useTableHeight(85)
+const { tableRef, tableHeight } = useTableHeight()
 
 const statusText = (value) => ({ 0: '-', 1: '待审核', 2: '已驳回', 3: '待付款', 4: '已付款', 5: '已取消' }[value] || '未知')
 const actionText = (value) => ({ 1: '提交', 2: '取消', 3: '审核通过', 4: '驳回', 5: '上传凭证', 6: '重传凭证', 7: '标记付款', 8: '付款失败驳回' }[value] || '操作')
@@ -108,7 +108,7 @@ onMounted(() => loadList(1))
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 .内容div {
   min-height: 20%;

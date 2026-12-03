@@ -311,19 +311,19 @@ onMounted(async () => {
 <style scoped lang="scss">
 :global(:root) {
   --cloud-surface: #ffffff;
-  --cloud-surface-alt: #f8fafc;
-  --cloud-surface-hover: #f1f5f9;
-  --cloud-border: #dfe4ea;
-  --cloud-border-strong: #c7d0da;
+  --cloud-surface-alt: var(--ky-surface-2);
+  --cloud-surface-hover: var(--ky-surface-2);
+  --cloud-border: var(--ky-line);
+  --cloud-border-strong: var(--ky-line-strong);
   --cloud-text: #172033;
-  --cloud-text-secondary: #526071;
-  --cloud-text-tertiary: #7b8798;
-  --cloud-accent: #2563eb;
-  --cloud-accent-soft: #eaf2ff;
-  --cloud-success: #16875c;
-  --cloud-success-soft: #e8f7f0;
-  --cloud-error: #c73535;
-  --cloud-error-soft: #fff0f0;
+  --cloud-text-secondary: var(--ky-text-2);
+  --cloud-text-tertiary: var(--ky-text-3);
+  --cloud-accent: var(--ky-accent);
+  --cloud-accent-soft: var(--ky-accent-soft);
+  --cloud-success: var(--el-color-success);
+  --cloud-success-soft: var(--ky-success-soft);
+  --cloud-error: var(--el-color-danger);
+  --cloud-error-soft: var(--ky-danger-soft);
 }
 
 .cloud-upload-path {

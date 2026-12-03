@@ -76,7 +76,7 @@
         style="width: 100%; white-space: pre-wrap;"
         :max-height="tableHeight"
         highlight-current-row
-        :header-cell-style="{ background: '#FAFAFAFF', color: '#606266' }"
+        :header-cell-style="{ background: 'var(--ky-surface-2)', color: 'var(--ky-text-2)' }"
         @selection-change="handleSelectionChange"
       >
         <el-table-column type="selection" width="45" />
@@ -368,7 +368,7 @@ const rejectDialog = reactive({
 
 
 const search = reactive({ page: 1, size: 10, status: 0, type: 1, keywords: '', registerTime: [], count: 0 })
-const { tableRef, tableHeight } = useTableHeight(85)
+const { tableRef, tableHeight } = useTableHeight()
 const imageUrlCache = new Map()
 let voucherTimer = 0
 const payFailReasonOptions = ['收款码无法付款', '账号异常', '金额异常', '支付平台限制', '付款失败']
@@ -693,7 +693,7 @@ onBeforeUnmount(() => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 .content-block {
   background: #fff;
@@ -705,7 +705,7 @@ onBeforeUnmount(() => {
   min-height: 49px;
   margin-bottom: 0;
   border: 1px solid rgb(235, 238, 245);
-  background: #fafafa;
+  background: var(--ky-surface-2);
 }
 .gva-btn-list > .el-button,
 .gva-btn-list > .el-popconfirm {
@@ -717,26 +717,26 @@ onBeforeUnmount(() => {
   align-items: center;
   gap: 8px;
   margin: 7px 8px 8px;
-  color: #606266;
+  color: var(--ky-text-2);
 }
 .more-trigger {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   padding: 5px 10px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
-  color: #606266;
+  color: var(--ky-text-2);
   font-size: 14px;
   cursor: pointer;
   white-space: nowrap;
-  background: #fafafa;
+  background: var(--ky-surface-2);
 }
 .tool-bar > .el-icon {
   font-size: 16px;
   padding: 5px;
   border: 1px solid rgb(235, 238, 245);
-  color: #0c0d0e;
+  color: var(--ky-text);
   cursor: pointer;
 }
 .more-item {
@@ -746,7 +746,7 @@ onBeforeUnmount(() => {
   padding: 2px 5px;
 }
 .more-item:hover {
-  background: #889aa4;
+  background: var(--ky-text-3);
   cursor: pointer;
 }
 .demo-pagination-block {
@@ -777,11 +777,11 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  border-left: 1px solid #ebeef5;
+  border-left: 1px solid var(--ky-line-soft);
   padding-left: 16px;
 }
 .side-card {
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 6px;
   background: #fff;
   padding: 14px;
@@ -802,9 +802,9 @@ onBeforeUnmount(() => {
   flex-wrap: wrap;
   gap: 8px;
   padding: 12px;
-  border: 1px solid #fde2e2;
+  border: 1px solid var(--ky-danger-soft);
   border-radius: 4px;
-  background: #fff7f7;
+  background: var(--ky-danger-soft);
 }
 .risk-tag {
   margin: 0;
@@ -812,7 +812,7 @@ onBeforeUnmount(() => {
 .balance-log-subtitle {
   margin-bottom: 10px;
   font-size: 13px;
-  color: #909399;
+  color: var(--ky-text-3);
 }
 .balance-log-list {
   display: flex;
@@ -821,9 +821,9 @@ onBeforeUnmount(() => {
 }
 .balance-log-item {
   padding: 10px 12px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
-  background: #fafafa;
+  background: var(--ky-surface-2);
 }
 .balance-log-head {
   display: flex;
@@ -833,21 +833,21 @@ onBeforeUnmount(() => {
 }
 .balance-log-time {
   font-size: 13px;
-  color: #606266;
+  color: var(--ky-text-2);
 }
 .balance-log-note {
   margin-top: 8px;
   line-height: 1.5;
-  color: #303133;
+  color: var(--ky-text);
   word-break: break-all;
 }
 .balance-log-ip {
   margin-top: 6px;
   font-size: 12px;
-  color: #909399;
+  color: var(--ky-text-3);
 }
 .media-panel {
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
   min-height: 260px;
   padding: 12px;
@@ -875,7 +875,7 @@ onBeforeUnmount(() => {
 .voucher-preview {
   width: 100%;
   height: 260px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
 }
 .voucher-action-row {
@@ -894,7 +894,7 @@ onBeforeUnmount(() => {
   gap: 10px;
 }
 .voucher-history-item {
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
   overflow: hidden;
   background: #fff;
@@ -910,7 +910,7 @@ onBeforeUnmount(() => {
   gap: 4px;
   padding: 6px 8px;
   font-size: 12px;
-  color: #606266;
+  color: var(--ky-text-2);
 }
 .qr-box {
   position: relative;
@@ -921,7 +921,7 @@ onBeforeUnmount(() => {
   gap: 8px;
   text-align: center;
   padding: 16px 12px 12px;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
   background: #fff;
 }
@@ -933,8 +933,8 @@ onBeforeUnmount(() => {
   height: 24px;
   border: none;
   border-radius: 50%;
-  background: #f5f7fa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   font-size: 16px;
   line-height: 24px;
   cursor: pointer;
@@ -962,7 +962,7 @@ onBeforeUnmount(() => {
 }
 .reject-shortcuts-label {
   font-size: 13px;
-  color: #606266;
+  color: var(--ky-text-2);
 }
 .reject-shortcuts-list {
   display: flex;
@@ -975,7 +975,7 @@ onBeforeUnmount(() => {
   }
   .pay-panel {
     border-left: 0;
-    border-top: 1px solid #ebeef5;
+    border-top: 1px solid var(--ky-line-soft);
     padding-left: 0;
     padding-top: 16px;
   }

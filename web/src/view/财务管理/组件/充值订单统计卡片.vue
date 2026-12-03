@@ -82,7 +82,7 @@
           </el-icon>
         </el-tooltip>
       </div>
-      <div class="卡片数值" :style="汇总.待处理单数 > 0 ? 'color:#e6a23c' : ''">{{ 汇总.待处理单数 || 0 }}</div>
+      <div class="卡片数值" :style="汇总.待处理单数 > 0 ? 'color:var(--ky-accent)' : ''">{{ 汇总.待处理单数 || 0 }}</div>
       <div class="卡片底部">
         <span class="卡片副文本">等待支付 / 已付待处理</span>
       </div>
@@ -146,7 +146,7 @@ onMounted(() => {
   align-items: center;
   gap: 4px;
   font-size: 13px;
-  color: #909399;
+  color: var(--ky-text-3);
 
   .提示图标 {
     cursor: pointer;
@@ -157,7 +157,7 @@ onMounted(() => {
   font-size: 24px;
   font-weight: 600;
   margin: 6px 0;
-  color: #303133;
+  color: var(--ky-text);
 }
 
 .卡片底部 {
@@ -167,19 +167,19 @@ onMounted(() => {
   font-size: 12px;
 
   .卡片副文本 {
-    color: #909399;
+    color: var(--ky-text-3);
   }
 
   .同比 {
-    color: #909399;
+    color: var(--ky-text-3);
   }
 
   .同比涨 {
-    color: #f56c6c; //红涨
+    color: var(--el-color-danger); //红涨
   }
 
   .同比跌 {
-    color: #67c23a; //绿跌
+    color: var(--el-color-success); //绿跌
   }
 }
 </style>

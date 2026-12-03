@@ -80,7 +80,7 @@ const setOptions = () => {
         name: '本月',
         type: 'bar',
         data: 本月数据,
-        itemStyle: {color: '#409EFF'},
+        itemStyle: {color: '#c4820e'},
         label: {
           show: !is移动端() && 应用.length <= 8,
           position: 'top',
@@ -92,7 +92,7 @@ const setOptions = () => {
         name: '上月',
         type: 'bar',
         data: 上月数据,
-        itemStyle: {color: '#C0C4CC'}
+        itemStyle: {color: '#a9a49a'}
       }
     ]
   }, {notMerge: true})

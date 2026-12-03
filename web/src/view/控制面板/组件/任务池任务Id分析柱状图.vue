@@ -53,7 +53,7 @@ const setOptions = (data) => {
         // console.log(params)
         let dotColor = '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:9px;height:9px;background-color:' + params[1].color + '"></span>'
         let dotColor2 = '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:9px;height:9px;background-color:' + params[0].color + '"></span>'
-        let dotColor3 = '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:9px;height:9px;background-color:#73c0e7 "></span>'
+        let dotColor3 = '<span style="display:inline-block;margin-right:5px;border-radius:10px;width:9px;height:9px;background-color:#e2c187 "></span>'
         return dotColor + '成功:' + params[0].value[2].toString() + "(" + (params[0].value[2] / (params[0].value[3]) * 100).toFixed(2).toString() + "%)" + "<br>" +
             dotColor2 + '失败:' + params[0].value[1].toString() + "(" + (params[0].value[1] / (params[0].value[3]) * 100).toFixed(2).toString() + "%)" + "<br>" +
             dotColor3 + '总数:' + (parseInt(params[0].value[3])).toString();
@@ -92,7 +92,7 @@ const setOptions = (data) => {
         }
       },    // 添加这行设置失败柱状图为红色
       itemStyle: {
-        color: '#68c23c' //
+        color: '#2f7a55' //
       }
     }],
     stack: 'total'
@@ -114,20 +114,33 @@ const on读取图表数据 = async () => {
 onMounted(async () => {
   await nextTick()
   initChart()
+  开始观察图表尺寸()
   await on读取图表数据()
 })
 
 onUnmounted(() => {
+  停止观察图表尺寸()
   if (!chart.value) {
     return
   }
   chart.value.dispose()
   chart.value = null
 })
-window.onresize = function () {
-  if (chart.value) {
-    chart.value.resize();
-  }
+/* 容器尺寸一变就重绘：折叠侧栏、切标签、窗口缩放都能跟上，且不再抢 window.onresize */
+let 图表尺寸观察器 = null
+const 开始观察图表尺寸 = () => {
+  if (!chart.value || 图表尺寸观察器) return
+  const 容器 = chart.value.getDom()
+  图表尺寸观察器 = new ResizeObserver(() => {
+    if (chart.value && 容器.clientWidth > 0) {
+      chart.value.resize()
+    }
+  })
+  图表尺寸观察器.observe(容器)
+}
+const 停止观察图表尺寸 = () => {
+  图表尺寸观察器?.disconnect()
+  图表尺寸观察器 = null
 }
 </script>
 <style lang="scss" scoped>

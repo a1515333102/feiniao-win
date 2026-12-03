@@ -1,121 +1,147 @@
 <template>
   <div class="dashboard-page">
-    <!-- 关键数据卡片 -->
-    <el-row :gutter="16" class="stat-cards-row">
-      <el-col :xs="12" :sm="12" :md="6" :lg="6" v-for="(card, index) in statCards" :key="index">
-        <div class="stat-card" :style="{ '--accent': card.color }">
-          <div class="stat-card-icon" :style="{ backgroundColor: card.bg }">
-            <el-icon :size="28" :style="{ color: card.color }">
-              <component :is="card.icon" />
-            </el-icon>
-          </div>
-          <div class="stat-card-body">
-            <div class="stat-card-label">
-              {{ card.label }}
-              <span v-if="card.subLabel" class="stat-card-label-sub">{{ card.subLabel }}</span>
-            </div>
-            <div class="stat-card-value">
-              <span v-if="card.loading" class="stat-skeleton">---</span>
-              <template v-else>
-                {{ card.value }}
-                <span v-if="card.sub" class="stat-card-value-sub">{{ card.sub }}</span>
-              </template>
-            </div>
-          </div>
-        </div>
-      </el-col>
-    </el-row>
 
-    <!-- 周/月对比卡片 -->
-    <el-row :gutter="16" class="stat-cards-row">
-      <el-col :xs="24" :sm="12" :md="12" :lg="12" v-for="(card, index) in compareCards" :key="'cmp'+index">
-        <div class="compare-card">
-          <div class="compare-card-header">
-            <span class="compare-card-title">{{ card.title }}</span>
-          </div>
-          <div class="compare-card-body">
-            <div class="compare-metric" v-for="metric in card.metrics" :key="metric.label">
-              <div class="compare-metric-info">
-                <span class="compare-metric-label">{{ metric.label }}</span>
-                <span class="compare-metric-value">
-                  <span v-if="metric.loading" class="stat-skeleton">---</span>
-                  <span v-else>{{ metric.current }}</span>
-                </span>
-              </div>
-              <div class="compare-metric-extra">
-                <span class="compare-metric-prev">上{{ card.unit }}: <span v-if="metric.loading">-</span><span v-else>{{ metric.previous }}</span></span>
-                <span v-if="!metric.loading" class="compare-metric-trend" :class="metric.trendClass">
-                  <el-icon :size="12">
-                    <CaretTop v-if="metric.trend > 0" />
-                    <CaretBottom v-else-if="metric.trend < 0" />
-                    <Minus v-else />
-                  </el-icon>
-                  {{ metric.trendText }}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </el-col>
-    </el-row>
+    <!-- ============ 页头：报纸刊头式的左标题右刊期 ============ -->
+    <header class="dash-head">
+      <div class="dash-head__lead">
+        <p class="dash-kicker">
+          <i class="dash-kicker__rule"></i>
+          OPERATIONS&nbsp;OVERVIEW
+          <span class="dash-kicker__cn">运营总览</span>
+        </p>
+        <h1 class="dash-title">仪表台</h1>
+      </div>
 
-    <!-- 卡号月度汇总卡片 -->
-    <el-row :gutter="16" class="stat-cards-row">
-      <el-col :span="24">
-        <div class="compare-card ka-card">
-          <div class="compare-card-header">
-            <span class="compare-card-title">卡号月度汇总</span>
-            <span class="compare-card-sub">每月1日0点0分作为分隔</span>
-          </div>
-          <div class="compare-card-body ka-body">
-            <div class="compare-metric" v-for="metric in kaSummary" :key="metric.label">
-              <div class="compare-metric-info">
-                <span class="compare-metric-label">{{ metric.label }}</span>
-                <span class="compare-metric-value">
-                  <span v-if="metric.loading" class="stat-skeleton">---</span>
-                  <span v-else>{{ metric.current }}</span>
-                </span>
-              </div>
-              <div class="compare-metric-extra">
-                <span class="compare-metric-prev">上月: <span v-if="metric.loading">-</span><span v-else>{{ metric.previous }}</span></span>
-                <span v-if="!metric.loading" class="compare-metric-trend" :class="metric.trendClass">
-                  <el-icon :size="12">
-                    <CaretTop v-if="metric.trend > 0" />
-                    <CaretBottom v-else-if="metric.trend < 0" />
-                    <Minus v-else />
-                  </el-icon>
-                  {{ metric.trendText }}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </el-col>
-    </el-row>
+      <div class="dash-head__aside">
+        <p class="dash-date">{{ 今日 }}</p>
+        <p class="dash-live">
+          <span class="dash-live__dot"></span>实时数据
+        </p>
+      </div>
+    </header>
 
-    <!-- 图表区域 -->
-    <el-row :gutter="16" class="chart-row">
-      <el-col :xs="24" :sm="24" :md="16" :lg="16">
-        <el-card shadow="never" class="dashboard-section chart-card">
-          <template #header>
-            <div class="section-header">
-              <span class="section-title">用户统计趋势</span>
-            </div>
-          </template>
+    <!-- ============ 行情带：四个关键数字，竖线分隔，无卡片无图标 ============ -->
+    <section class="tape" aria-label="关键指标">
+      <div class="tape__cell" v-for="(card, index) in statCards" :key="index">
+        <p class="tape__label">{{ card.label }}</p>
+
+        <p class="tape__value">
+          <span v-if="card.loading" class="tape__pending">——</span>
+          <template v-else>{{ card.value }}</template>
+        </p>
+
+        <p v-if="card.subLabel" class="tape__note">
+          <span>{{ card.subLabel }}</span>
+          <b>{{ card.loading ? '-' : card.sub }}</b>
+        </p>
+      </div>
+    </section>
+
+    <!-- ============ 环比：报纸数据表，不用卡片 ============ -->
+    <section class="section" aria-labelledby="cmp-cap">
+      <div class="section__head">
+        <h2 class="section__title" id="cmp-cap">周期对比</h2>
+        <span class="section__meta">PERIOD&nbsp;COMPARISON</span>
+      </div>
+
+      <div class="cmp">
+        <article class="cmp__block" v-for="(card, ci) in compareCards" :key="'cmp' + ci">
+          <h3 class="cmp__caption">{{ card.title }}</h3>
+
+          <div class="ledger__scroll">
+          <table class="ledger">
+            <thead>
+              <tr>
+                <th scope="col">指标</th>
+                <th scope="col" class="is-num">本期</th>
+                <th scope="col" class="is-num">上{{ card.unit }}</th>
+                <th scope="col" class="is-num">环比</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="metric in card.metrics" :key="metric.label">
+                <th scope="row">{{ metric.label }}</th>
+                <td class="is-num">{{ metric.loading ? '——' : metric.current }}</td>
+                <td class="is-num is-dim">{{ metric.loading ? '——' : metric.previous }}</td>
+                <td class="is-num">
+                  <span
+                    v-if="!metric.loading"
+                    class="trend"
+                    :class="metric.trendClass"
+                  >
+                    <span class="trend__arrow" aria-hidden="true">{{ trendArrow(metric.trend) }}</span>
+                    {{ metric.trendText }}
+                  </span>
+                  <span v-else class="trend trend--pending">——</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ============ 卡号月度汇总：单行全宽表 ============ -->
+    <section class="section" aria-labelledby="ka-cap">
+      <div class="section__head">
+        <h2 class="section__title" id="ka-cap">卡号月度汇总</h2>
+        <span class="section__meta">每月 1 日 00:00 为结算切点</span>
+      </div>
+
+      <div class="ledger__scroll">
+      <table class="ledger ledger--wide">
+        <thead>
+          <tr>
+            <th scope="col">指标</th>
+            <th scope="col" class="is-num">本月</th>
+            <th scope="col" class="is-num">上月</th>
+            <th scope="col" class="is-num">环比</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr v-for="metric in kaSummary" :key="metric.label">
+            <th scope="row">{{ metric.label }}</th>
+            <td class="is-num">{{ metric.loading ? '——' : metric.current }}</td>
+            <td class="is-num is-dim">{{ metric.loading ? '——' : metric.previous }}</td>
+            <td class="is-num">
+              <span v-if="!metric.loading" class="trend" :class="metric.trendClass">
+                <span class="trend__arrow" aria-hidden="true">{{ trendArrow(metric.trend) }}</span>
+                {{ metric.trendText }}
+              </span>
+              <span v-else class="trend trend--pending">——</span>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
+
+    <!-- ============ 图表：带编号的插图区 ============ -->
+    <section class="charts" aria-label="图表">
+      <article class="chart chart--main">
+        <header class="chart__head">
+          <span class="chart__no">§ 01</span>
+          <h2 class="chart__title">用户统计趋势</h2>
+          <!-- 单位切换控件由图表组件自带，悬在本行右端，此处不再重复说明 -->
+        </header>
+        <div class="chart__body">
           <Echarts用户统计 />
-        </el-card>
-      </el-col>
-      <el-col :xs="24" :sm="24" :md="8" :lg="8">
-        <el-card shadow="never" class="dashboard-section chart-card">
-          <template #header>
-            <div class="section-header">
-              <span class="section-title">在线用户分布</span>
-            </div>
-          </template>
+        </div>
+      </article>
+
+      <article class="chart chart--side">
+        <header class="chart__head">
+          <span class="chart__no">§ 02</span>
+          <h2 class="chart__title">在线用户分布</h2>
+          <span class="chart__unit">按应用</span>
+        </header>
+        <div class="chart__body">
           <Echarts在线统计 />
-        </el-card>
-      </el-col>
-    </el-row>
+        </div>
+      </article>
+    </section>
+
   </div>
 </template>
 
@@ -132,6 +158,14 @@ import { get图表仪表台汇总 } from '@/api/分析页Api.js'
 
 const router = useRouter()
 
+// 页头日期：等宽字体显示，纯展示用，不影响任何数据逻辑
+const 今日 = new Date().toLocaleDateString('zh-CN', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  weekday: 'long',
+})
+
 const statCards = ref([
   {
     label: '在线用户',
@@ -139,8 +173,8 @@ const statCards = ref([
     subLabel: '',
     sub: '',
     icon: 'Monitor',
-    color: '#409eff',
-    bg: 'rgba(64, 158, 255, 0.1)',
+    color: '#c4820e',
+    bg: 'rgba(196, 130, 14, 0.1)',
     loading: true,
     api: () => GetLinkUserList({ Page: 0, Size: 1,Type:2,Status:1,Tourist:1,Keywords:"",AppId:0 }),
   },
@@ -150,7 +184,7 @@ const statCards = ref([
     subLabel: '',
     sub: '',
     icon: 'User',
-    color: '#67c23a',
+    color: '#2f7a55',
     bg: 'rgba(103, 194, 58, 0.1)',
     loading: true,
     api: () => GetUserList({ Page: 0, Size: 1 }),
@@ -161,7 +195,7 @@ const statCards = ref([
     subLabel: '未使用',
     sub: '',
     icon: 'Tickets',
-    color: '#e6a23c',
+    color: '#c4820e',
     bg: 'rgba(230, 162, 60, 0.1)',
     loading: true,
   },
@@ -171,18 +205,18 @@ const statCards = ref([
     subLabel: '上月总额',
     sub: '',
     icon: 'Wallet',
-    color: '#f56c6c',
+    color: '#c0392b',
     bg: 'rgba(245, 108, 108, 0.1)',
     loading: true,
   },
 ])
 
 const toolCards = ref([
-  { label: '在线用户', icon: 'Monitor', name: '在线用户', color: '#409eff', bg: 'rgba(64, 158, 255, 0.1)' },
-  { label: '应用列表', icon: 'SwitchFilled', name: '应用列表', color: '#67c23a', bg: 'rgba(103, 194, 58, 0.1)' },
+  { label: '在线用户', icon: 'Monitor', name: '在线用户', color: '#c4820e', bg: 'rgba(196, 130, 14, 0.1)' },
+  { label: '应用列表', icon: 'SwitchFilled', name: '应用列表', color: '#2f7a55', bg: 'rgba(103, 194, 58, 0.1)' },
   { label: '用户消息', icon: 'ChatLineSquare', name: '用户消息', color: '#b37feb', bg: 'rgba(179, 127, 235, 0.1)' },
-  { label: '卡号列表', icon: 'Tickets', name: '卡号列表', color: '#e6a23c', bg: 'rgba(230, 162, 60, 0.1)' },
-  { label: '充值订单', icon: 'Wallet', name: '支付充值订单', color: '#f56c6c', bg: 'rgba(245, 108, 108, 0.1)' },
+  { label: '卡号列表', icon: 'Tickets', name: '卡号列表', color: '#c4820e', bg: 'rgba(230, 162, 60, 0.1)' },
+  { label: '充值订单', icon: 'Wallet', name: '支付充值订单', color: '#c0392b', bg: 'rgba(245, 108, 108, 0.1)' },
 ])
 
 // 周/月对比卡片
@@ -210,6 +244,9 @@ const kaSummary = ref([
   { label: '本月制卡', current: 0, previous: 0, trend: 0, trendText: '0%', trendClass: '', loading: true },
   { label: '本月卡号使用', current: 0, previous: 0, trend: 0, trendText: '0%', trendClass: '', loading: true },
 ])
+
+// 环比箭头：模板里不能写比较运算符，收敛到一个函数
+const trendArrow = (trend) => (trend > 0 ? '▲' : trend < 0 ? '▼' : '—')
 
 const toTarget = (name) => {
   router.push({ name })
@@ -389,315 +426,550 @@ export default {
 </script>
 
 <style lang="scss" scoped>
+/* ============================================================================
+   仪表台 —— 财经报纸版
+   规则：不靠卡片和阴影分层，靠发丝线与列对齐；
+        数字一律等宽 tabular，右对齐成列；
+        无图标装饰，信息密度靠留白与线控制。
+   ========================================================================== */
+
 .dashboard-page {
-  padding: 16px;
-  background: #f0f2f5;
+  padding: 26px clamp(16px, 2vw, 32px) 40px;
   min-height: 100%;
+  background: transparent;
+  /* 入场：整体淡入上移一次，不做逐元素错峰，避免仪表台显得躁 */
+  animation: ky-dash-in 520ms var(--ky-ease-out) both;
 }
 
-/* 关键数据卡片 */
-.stat-cards-row {
-  margin-bottom: 4px;
-}
-
-/* 周/月对比卡片 */
-.compare-card {
-  background: #fff;
-  border-radius: 8px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-  overflow: hidden;
-
-  &-header {
-    padding: 14px 20px;
-    border-bottom: 1px solid #f0f0f0;
-    background: #fafbfc;
+@keyframes ky-dash-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
   }
-
-  &-title {
-    font-size: 14px;
-    font-weight: 600;
-    color: #1d2129;
-  }
-
-  &-body {
-    display: flex;
-    gap: 0;
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
-.compare-metric {
-  flex: 1;
-  padding: 16px 20px;
+/* ============================================================================
+   页头
+   ========================================================================== */
+.dash-head {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--ky-text);
+}
 
-  & + .compare-metric {
-    border-left: 1px solid #f0f0f0;
+.dash-kicker {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin: 0 0 8px;
+  font-family: var(--ky-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--ky-text-3);
+}
+
+.dash-kicker__rule {
+  display: block;
+  width: 22px;
+  height: 1px;
+  background: var(--ky-accent);
+  flex-shrink: 0;
+}
+
+.dash-kicker__cn {
+  padding-left: 9px;
+  border-left: 1px solid var(--ky-line);
+  letter-spacing: 0.14em;
+  color: var(--ky-text-2);
+}
+
+.dash-title {
+  margin: 0;
+  font-family: var(--ky-font-serif);
+  font-size: clamp(26px, 2.6vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ky-text);
+}
+
+.dash-head__aside {
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.dash-date {
+  margin: 0 0 6px;
+  font-family: var(--ky-font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ky-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ky-text-2);
+}
+
+.dash-live__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--ky-accent);
+  box-shadow: 0 0 0 3px rgba(196, 130, 14, 0.15);
+  animation: ky-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ky-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.42;
+  }
+}
+
+/* ============================================================================
+   行情带：四个数字，竖线分隔，没有卡片、没有图标
+   ========================================================================== */
+.tape {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0 0 4px;
+  border-bottom: 1px solid var(--ky-line);
+}
+
+.tape__cell {
+  padding: 20px 20px 18px 0;
+
+  & + & {
+    padding-left: 20px;
+    border-left: 1px solid var(--ky-line);
+  }
+}
+
+.tape__label {
+  margin: 0 0 10px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ky-text-3);
+}
+
+/* 数字主体：等宽 + tabular，字号大，字距收紧 */
+.tape__value {
+  margin: 0;
+  font-family: var(--ky-font-mono);
+  font-size: clamp(22px, 2.3vw, 30px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: var(--ky-text);
+  font-variant-numeric: tabular-nums;
+  /* 长数字不换行，溢出时缩字号而不是撑破格子 */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tape__pending {
+  color: #c9c3b6;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+/* 副指标：小一号，紧随数字下方，右对齐到格子右边 */
+.tape__note {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--ky-text-3);
+  letter-spacing: 0.02em;
+
+  b {
+    font-family: var(--ky-font-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--ky-text-2);
+  }
+}
+
+/* ============================================================================
+   区块通用
+   ========================================================================== */
+.section {
+  margin-top: 30px;
+}
+
+.section__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--ky-line-strong);
+}
+
+.section__title {
+  margin: 0;
+  font-family: var(--ky-font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ky-text);
+}
+
+.section__meta {
+  font-family: var(--ky-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ky-text-3);
+}
+
+/* ============================================================================
+   数据表：报纸式，无边框、无斑马纹，只有行间细线
+   ========================================================================== */
+.cmp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+
+  /* 两个块之间一条竖线，形成左右对照的版面 */
+  & > .cmp__block + .cmp__block {
+    border-left: 1px solid var(--ky-line);
+    padding-left: 28px;
+    margin-left: 28px;
+  }
+}
+
+.cmp__caption {
+  margin: 16px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ky-text-3);
+  text-transform: none;
+}
+
+/* 窄屏把表格横向滚起来，而不是把列压成竖排单字 */
+.ledger__scroll {
+  width: 100%;
+  overflow-x: auto;
+  /* 滚动时露出一点阴影暗示还有内容，静止时不显示 */
+  -webkit-overflow-scrolling: touch;
+}
+
+.ledger {
+  width: 100%;
+  min-width: 300px;
+  margin-top: 2px;
+  border-collapse: collapse;
+  font-size: 13px;
+
+  th,
+  td {
+    padding: 11px 0;
+    text-align: left;
+    border-bottom: 1px solid var(--ky-line-soft);
+    font-weight: 400;
   }
 
-  &-info {
+  thead th {
+    padding: 10px 0 8px;
+    font-family: var(--ky-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ky-text-3);
+    border-bottom: 1px solid var(--ky-line);
+  }
+
+  tbody th {
+    color: var(--ky-text-2);
+    letter-spacing: 0.02em;
+  }
+
+  /* 数字列：右对齐 + 等宽 tabular */
+  .is-num {
+    text-align: right;
+    font-family: var(--ky-font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--ky-text);
+    padding-left: 14px;
+  }
+
+  .is-dim {
+    color: var(--ky-text-3);
+  }
+
+  tbody tr:last-child th,
+  tbody tr:last-child td {
+    border-bottom: none;
+  }
+}
+
+/* 环比标记：三角符号 + 数值，不用背景块 */
+.trend {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--ky-font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  font-variant-numeric: tabular-nums;
+
+  &__arrow {
+    font-size: 9px;
+    line-height: 1;
+  }
+
+  /* 红涨绿跌，符合 A 股阅读习惯 */
+  &.trend-up {
+    color: var(--ky-up);
+  }
+
+  &.trend-down {
+    color: var(--ky-down);
+  }
+
+  &.trend-flat,
+  &--pending {
+    color: var(--ky-text-3);
+    font-weight: 400;
+  }
+}
+
+/* ============================================================================
+   图表区：主图 2/3 + 副图 1/3，编号与标题同排，像书里的插图
+   ========================================================================== */
+.charts {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 0;
+  margin-top: 32px;
+  padding-top: 18px;
+  border-top: 2px solid var(--ky-text);
+}
+
+.chart {
+  min-width: 0;
+
+  & + & {
+    padding-left: 28px;
+    margin-left: 28px;
+    border-left: 1px solid var(--ky-line);
+  }
+
+  &__head {
     display: flex;
     align-items: baseline;
     gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
   }
 
-  &-label {
-    font-size: 13px;
-    color: #86909c;
+  &__no {
+    font-family: var(--ky-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    color: var(--ky-accent);
   }
 
-  &-value {
-    font-size: 24px;
+  &__title {
+    margin: 0;
+    font-family: var(--ky-font-serif);
+    font-size: 14px;
     font-weight: 700;
-    color: #1d2129;
-
-    .stat-skeleton {
-      color: #c0c4cc;
-    }
+    letter-spacing: 0.01em;
+    color: var(--ky-text);
   }
 
-  &-extra {
-    display: flex;
-    align-items: center;
-    gap: 12px;
+  &__unit {
+    margin-left: auto;
+    font-family: var(--ky-font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--ky-text-3);
   }
 
-  &-prev {
-    font-size: 12px;
-    color: #a0a4ab;
-  }
-
-  &-trend {
-    display: inline-flex;
-    align-items: center;
-    gap: 2px;
-    font-size: 12px;
-    font-weight: 600;
-
-    &.trend-up {
-      color: #f56c6c;
-    }
-
-    &.trend-down {
-      color: #67c23a;
-    }
-
-    &.trend-flat {
-      color: #909399;
-    }
+  &__body {
+    /* ECharts 容器需要明确高度，否则 ResizeObserver 拿不到稳定尺寸 */
+    min-height: 268px;
   }
 }
 
-/* 卡号月度汇总卡片 */
-.ka-card {
-  .compare-card-sub {
-    font-size: 12px;
-    color: #a0a4ab;
-    margin-left: 10px;
+/* ============================================================================
+   响应式
+   1100：行情带 2×2，对比表改单列
+   760 ：全部单列
+   ========================================================================== */
+@media (max-width: 1100px) {
+  .tape {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .ka-body {
-    .compare-metric {
-      flex: 1;
+  .tape__cell {
+    padding: 16px 16px 14px 0;
+
+    /* 第一行右侧不留竖线边界 */
+    &:nth-child(2) {
+      border-left: 1px solid var(--ky-line);
     }
+
+    &:nth-child(3) {
+      padding-left: 0;
+      border-left: none;
+      border-top: 1px solid var(--ky-line);
+    }
+
+    &:nth-child(4) {
+      border-top: 1px solid var(--ky-line);
+      border-left: 1px solid var(--ky-line);
+    }
+  }
+
+  .cmp {
+    grid-template-columns: 1fr;
+
+    & > .cmp__block + .cmp__block {
+      border-left: none;
+      padding-left: 0;
+      margin-left: 0;
+      margin-top: 8px;
+      border-top: 1px solid var(--ky-line);
+    }
+  }
+
+  .charts {
+    grid-template-columns: 1fr;
+  }
+
+  .chart + .chart {
+    padding-left: 0;
+    margin-left: 0;
+    border-left: none;
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ky-line);
   }
 }
 
-.stat-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px 24px;
-  margin-bottom: 16px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-  transition: box-shadow 0.3s, transform 0.3s;
-  border-left: 4px solid var(--accent);
-
-  &:hover {
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    transform: translateY(-2px);
+@media (max-width: 760px) {
+  .dashboard-page {
+    padding: 18px 14px 30px;
   }
 
-  &-icon {
-    flex-shrink: 0;
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
+  .dash-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .dash-head__aside {
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 14px;
+    text-align: left;
   }
 
-  &-body {
-    flex: 1;
-    min-width: 0;
+  .dash-date {
+    margin: 0;
   }
 
-  &-value {
-    font-size: 28px;
-    font-weight: 700;
-    color: #1d2129;
-    line-height: 1.2;
-
-    .stat-skeleton {
-      color: #c0c4cc;
-    }
+  /* 窄屏：行情带改单列，去掉全部竖线 */
+  .tape {
+    grid-template-columns: 1fr;
   }
 
-  &-label {
-    font-size: 13px;
-    color: #86909c;
-    margin-top: 4px;
+  .tape__cell {
     display: flex;
     align-items: baseline;
-    gap: 6px;
-  }
-
-  &-label-sub {
-    font-size: 12px;
-    color: #a0a4ab;
-  }
-
-  &-value-sub {
-    font-size: 14px;
-    font-weight: 600;
-    color: #86909c;
-    margin-left: 6px;
-  }
-}
-
-/* 通用 section */
-.dashboard-section {
-  border-radius: 8px;
-  margin-bottom: 16px;
-  border: none;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
-
-  :deep(.el-card__header) {
-    padding: 16px 20px;
-    border-bottom: 1px solid #f0f0f0;
-  }
-
-  :deep(.el-card__body) {
-    padding: 16px 20px;
-  }
-}
-
-.section-header {
-  display: flex;
-  align-items: center;
-}
-
-.section-title {
-  font-size: 15px;
-  font-weight: 600;
-  color: #1d2129;
-}
-
-/* 快捷入口 */
-.quick-entrance-card {
-  :deep(.el-card__body) {
-    padding: 20px;
-  }
-}
-
-.quick-entrance-col {
-  margin-bottom: 8px;
-}
-
-.quick-entrance-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 16px 8px;
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background-color 0.25s;
-
-  &:hover {
-    background-color: #f7f8fa;
-  }
-
-  &-icon {
-    width: 48px;
-    height: 48px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
-  }
-
-  &-text {
-    font-size: 13px;
-    color: #4e5969;
-  }
-}
-
-/* 图表区域 */
-.chart-row {
-  margin-bottom: 0;
-}
-
-.chart-card {
-  margin-bottom: 16px;
-
-  :deep(.el-card__body) {
-    padding: 8px 12px;
-  }
-}
-
-/* 响应式 */
-@media (max-width: 768px) {
-  .dashboard-page {
-    padding: 12px;
-  }
-
-  .stat-card {
-    padding: 16px;
     gap: 12px;
+    padding: 13px 0 !important;
+    border-left: none !important;
+    border-top: 1px solid var(--ky-line);
 
-    &-icon {
-      width: 44px;
-      height: 44px;
-    }
-
-    &-value {
-      font-size: 22px;
-    }
-
-    &-label {
-      font-size: 12px;
-    }
-
-    &-value-sub {
-      font-size: 13px;
+    &:first-child {
+      border-top: none;
     }
   }
 
-  .section-title {
-    font-size: 14px;
+  .tape__label {
+    margin: 0;
+    flex-shrink: 0;
+    width: 84px;
+    font-size: 12px;
   }
 
-  .compare-card {
-    &-body {
-      flex-direction: column;
+  .tape__value {
+    margin-left: auto;
+    font-size: 20px;
+  }
+
+  .tape__note {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  /* 小屏：只缩字号与内边距，不再压列宽，宽度不够就横向滚动 */
+  .ledger {
+    font-size: 12px;
+    min-width: 288px;
+
+    th,
+    td {
+      padding: 9px 0;
+      white-space: nowrap;
+    }
+
+    thead th {
+      font-size: 9px;
+      letter-spacing: 0.08em;
+    }
+
+    .is-num {
+      padding-left: 10px;
     }
   }
 
-  .compare-metric {
-    & + .compare-metric {
-      border-left: none;
-      border-top: 1px solid #f0f0f0;
-    }
+  .section {
+    margin-top: 24px;
+  }
 
-    &-value {
-      font-size: 20px;
-    }
+  .chart__body {
+    min-height: 230px;
+  }
+}
+
+/* 极窄屏：环比列只在数字足够放得下时保留 */
+@media (max-width: 420px) {
+  .tape__note {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-page {
+    animation: none;
+  }
+
+  .dash-live__dot {
+    animation: none;
   }
 }
 </style>

@@ -23,7 +23,7 @@
     </div>
 
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-button icon="Plus" type="primary" style="margin: 8px 8px 8px; width: 65px"
                    @click="on对话框详细信息打开('')">新增
         </el-button>
@@ -46,7 +46,7 @@
                 ref="tableRef" @header-dragend="on表格列宽被改变"
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="Id" label="网关Id" width="80"/>
         <el-table-column prop="Name" label="网关名称" width="160" show-overflow-tooltip/>
@@ -64,15 +64,15 @@
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" :width="is移动端()?260:330">
           <template #default="scope">
             <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Id)"
-                       style="color:#79bbff">
-              <el-icon color="#79bbff" class="no-inherit">
+                       style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" class="no-inherit">
                 <Edit/>
               </el-icon>
               编辑
             </el-button>
             <el-button link type="primary" size="default" @click="on单个测试(scope.row.Id)"
-                       style="color:#67c23a">
-              <el-icon color="#67c23a" class="no-inherit">
+                       style="color:var(--el-color-success)">
+              <el-icon color="var(--el-color-success)" class="no-inherit">
                 <Connection/>
               </el-icon>
               连通测试
@@ -80,8 +80,8 @@
             <el-popconfirm title="确定删除该网关?" width="200" @confirm="on单个删除(scope.row.Id)"
                            confirm-button-text="确定" cancel-button-text="取消">
               <template #reference>
-                <el-button link type="primary" size="default" style="color:#f56d6d">
-                  <el-icon color="#f56d6d" class="no-inherit">
+                <el-button link type="primary" size="default" style="color:var(--el-color-danger)">
+                  <el-icon color="var(--el-color-danger)" class="no-inherit">
                     <Delete/>
                   </el-icon>
                   删除
@@ -125,7 +125,7 @@ import WangGuanXinXi from "./组件/网关转发详细信息.vue";
 import {is移动端, 表格写入列宽数组, 表格读取列宽数组} from "@/utils/utils";
 import {useTableHeight} from "@/composables/useTableHeight";
 
-const {tableRef, tableHeight, updateTableHeight} = useTableHeight(85)
+const {tableRef, tableHeight, updateTableHeight} = useTableHeight()
 
 const Store = useStore();
 const Data = ref({count: 0, list: []})
@@ -238,7 +238,7 @@ onBeforeUnmount(() => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -267,8 +267,8 @@ onBeforeUnmount(() => {
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -277,7 +277,7 @@ onBeforeUnmount(() => {
     margin-left: 10px;
     padding: 5px;
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     speak: none;
     font-style: normal;
     font-variant: normal;

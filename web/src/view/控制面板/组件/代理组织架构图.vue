@@ -65,7 +65,7 @@ const onlyOneNode = true;
 const cloneNodeDrag = true;
 const style = {
   background: "#fff",
-  color: "#5e6d82",
+  color: "#4a5259",
 };
 
 const on节点被点击 =  (e, data) => {

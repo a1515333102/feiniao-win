@@ -32,7 +32,7 @@
           <el-icon size="16" @click="onMoveUp(index)" :class="{ 'is-disabled': index == 0 }">
             <SortUp/>
           </el-icon>
-          <el-icon size="16" style="color: #f56d6d;" @click="onDeleteItem(index)">
+          <el-icon size="16" style="color: var(--el-color-danger);" @click="onDeleteItem(index)">
             <Delete/>
           </el-icon>
         </div>
@@ -164,7 +164,7 @@ defineExpose({getData, update})
     margin-left: 10px;
     padding: 5px;
     border: 1px solid rgb(235, 238, 245);
-    color: #409EFF;
+    color: var(--ky-accent);
     speak: none;
     font-style: normal;
     font-variant: normal;

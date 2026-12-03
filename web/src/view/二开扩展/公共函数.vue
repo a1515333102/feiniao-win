@@ -40,7 +40,7 @@
       </el-form>
     </div>
     <div class="内容div">
-      <div class="gva-btn-list" style="background:#FAFAFAFF">
+      <div class="gva-btn-list" style="background:var(--ky-surface-2)">
         <el-button icon="Plus" type="primary" style="margin: 8px 8px 8px; width: 65px"
                    @click="on对话框详细信息打开('')">
           新增
@@ -91,7 +91,7 @@
                 @header-dragend="on表格列宽被改变"
                 :max-height="tableHeight"
                 @selection-change="on选择框被选择"
-                :header-cell-style="{background:'#FAFAFAFF',color:'#606266'}">
+                :header-cell-style="{background:'var(--ky-surface-2)',color:'var(--ky-text-2)'}">
 
         <el-table-column type="selection" width="45"/>
         <el-table-column prop="Id" label="Id" width="70"/>
@@ -132,15 +132,15 @@
         <el-table-column :fixed="is移动端()?false:'right'" label="操作" :width="2*85">
           <template #default="scope">
             <el-button link type="primary" size="default" @click="on单个编辑(scope.row.Name)"
-                       style="color:#79bbff">
-              <el-icon color="#79bbff" class="no-inherit">
+                       style="color:var(--ky-accent-5)">
+              <el-icon color="var(--ky-accent-5)" class="no-inherit">
                 <Edit/>
               </el-icon>
               编辑
             </el-button>
 <!--            <el-button link type="primary" size="default" @click="on单个删除(scope.row.Name)"
-                       style="color:#f56d6d">
-              <el-icon color="#f56d6d" class="no-inherit">
+                       style="color:var(--el-color-danger)">
+              <el-icon color="var(--el-color-danger)" class="no-inherit">
                 <Delete/>
               </el-icon>
               删除
@@ -194,7 +194,7 @@
       </el-form-item>
       <el-form-item label="排序">
         <el-input-number v-model="编辑中分类.Sort" :min="0" controls-position="right"/>
-        <span style="margin-left: 10px;color: #909399;font-size: 12px">数字越小越靠前</span>
+        <span style="margin-left: 10px;color: var(--ky-text-3);font-size: 12px">数字越小越靠前</span>
       </el-form-item>
       <el-form-item label="备注">
         <el-input v-model="编辑中分类.Note" placeholder="备注(可选)" maxlength="200"/>
@@ -208,7 +208,7 @@
 
   <!-- 批量移动到分类对话框 -->
   <el-dialog v-model="is移动到分类对话框可见" title="移动到" width="400px" append-to-body>
-    <div style="margin-bottom: 8px;color: #606266">已选择 {{ 表格被选中列表.length }} 个函数,移动到:</div>
+    <div style="margin-bottom: 8px;color: var(--ky-text-2)">已选择 {{ 表格被选中列表.length }} 个函数,移动到:</div>
     <div class="移动目标树容器">
       <el-tree ref="移动目标树Ref" :data="移动目标树数据" node-key="Id"
                highlight-current default-expand-all :expand-on-click-node="false"
@@ -248,7 +248,7 @@ import PublicJsCategorySidebar from "./组件/公共函数分类侧栏.vue";
 
 import {is移动端, 表格写入列宽数组, 表格读取列宽数组} from "@/utils/utils";
 import {useTableHeight} from "@/composables/useTableHeight";
-const { tableRef, tableHeight, updateTableHeight } = useTableHeight(85)
+const { tableRef, tableHeight, updateTableHeight } = useTableHeight()
 const on单个删除 = async (id: string) => {
   console.log('on单个删除' + id)
   const res = await DeleteInfo({"data": [{"AppId": 1, "Name": id}]})
@@ -605,7 +605,7 @@ const GetAppList = async () => {
   min-height: calc(100vh - 200px);
   padding: 12px 16px;
   margin: 0 2px 10px;
-  background: #f0f2f5;
+  background: var(--ky-paper);
 }
 
 .内容div {
@@ -630,7 +630,7 @@ const GetAppList = async () => {
 
 .el-statistic__number {
   font-size: 18px;
-  color: #eebe77;
+  color: var(--ky-accent-5);
 }
 
 .gva-btn-list {
@@ -639,8 +639,8 @@ const GetAppList = async () => {
 
 .工具栏 {
   margin: 7px 8px 8px;
-  background: #fafafa;
-  color: #606266;
+  background: var(--ky-surface-2);
+  color: var(--ky-text-2);
   float: right;
   padding-right: 1px;
 
@@ -652,7 +652,7 @@ const GetAppList = async () => {
     padding: 5px;
     ///*边框 1px  颜色 */
     border: 1px solid rgb(235, 238, 245);
-    color: #0c0d0e;
+    color: var(--ky-text);
     //box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
     speak: none;
     font-style: normal;
@@ -672,7 +672,7 @@ const GetAppList = async () => {
   width: 150px;
   margin: 0;
   /*边框 1px  颜色 */
-  border: 1px solid #ccc;
+  border: 1px solid var(--ky-line);
   /*图层高度  3000  值大一点 会在顶层*/
   z-index: 3000;
   /*定位方式 绝对定位*/
@@ -689,7 +689,7 @@ const GetAppList = async () => {
     padding: 7px 16px;
     //设置 鼠标悬停时样式
     &:hover {
-      background: #889aa4; //改变背景颜色
+      background: var(--ky-text-3); //改变背景颜色
       cursor: pointer; //改变鼠标样式为手型
     }
   }
@@ -703,7 +703,7 @@ const GetAppList = async () => {
   padding: 7px 16px;
   //设置 鼠标悬停时样式
   &:hover {
-    background: #889aa4; //改变背景颜色
+    background: var(--ky-text-3); //改变背景颜色
     cursor: pointer; //改变鼠标样式为手型
   }
 }
@@ -728,12 +728,12 @@ const GetAppList = async () => {
   border-radius: 4px;
   cursor: pointer;
   font-size: 14px;
-  color: #606266;
+  color: var(--ky-text-2);
   white-space: nowrap;
 
   &:hover {
-    color: #409eff;
-    border-color: #c6e2ff;
+    color: var(--ky-accent);
+    border-color: var(--ky-accent-soft);
   }
 }
 
@@ -741,7 +741,7 @@ const GetAppList = async () => {
 .移动目标树容器 {
   max-height: 320px;
   overflow-y: auto;
-  border: 1px solid #ebeef5;
+  border: 1px solid var(--ky-line-soft);
   border-radius: 4px;
   padding: 6px;
 
@@ -760,7 +760,7 @@ const GetAppList = async () => {
 }
 
 .数量徽标 {
-  background: #c0c4cc;
+  background: var(--el-text-color-placeholder);
   color: #fff;
   border-radius: 10px;
   font-size: 12px;

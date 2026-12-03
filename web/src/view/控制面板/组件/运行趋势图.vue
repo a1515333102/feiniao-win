@@ -34,9 +34,9 @@ const updateChart = () => {
   }
 
   const palette = [
-    getColor('--monitor-accent', '#409eff'),
-    getColor('--monitor-success', '#67c23a'),
-    getColor('--monitor-warning', '#e6a23c')
+    getColor('--monitor-accent', '#c4820e'),
+    getColor('--monitor-success', '#2f7a55'),
+    getColor('--monitor-warning', '#c4820e')
   ]
 
   chart.value.setOption(
@@ -50,22 +50,22 @@ const updateChart = () => {
       legend: {
         top: 0,
         right: 0,
-        textStyle: { color: getColor('--monitor-text-secondary', '#606266') }
+        textStyle: { color: getColor('--monitor-text-secondary', '#4a5259') }
       },
       grid: { left: 16, right: 18, top: 38, bottom: 8, containLabel: true },
       xAxis: {
         type: 'category',
         boundaryGap: false,
         data: props.points.map((item) => item.time),
-        axisLabel: { color: getColor('--monitor-text-tertiary', '#909399') },
-        axisLine: { lineStyle: { color: getColor('--monitor-border', '#e4e7ed') } }
+        axisLabel: { color: getColor('--monitor-text-tertiary', '#8b8880') },
+        axisLine: { lineStyle: { color: getColor('--monitor-border', '#e2ddd2') } }
       },
       yAxis: {
         type: 'value',
         name: props.unit,
         min: 0,
-        axisLabel: { color: getColor('--monitor-text-tertiary', '#909399') },
-        splitLine: { lineStyle: { color: getColor('--monitor-border', '#e4e7ed'), type: 'dashed' } }
+        axisLabel: { color: getColor('--monitor-text-tertiary', '#8b8880') },
+        splitLine: { lineStyle: { color: getColor('--monitor-border', '#e2ddd2'), type: 'dashed' } }
       },
       series: props.series.map((item) => ({
         name: item.name,
@@ -117,7 +117,7 @@ onUnmounted(() => {
   min-width: 0;
 
   &__title {
-    color: var(--monitor-text, #303133);
+    color: var(--monitor-text, var(--ky-text));
     font-size: 14px;
     font-weight: 600;
     line-height: 1.7;

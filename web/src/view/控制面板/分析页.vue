@@ -64,7 +64,7 @@ export default {
 }
 
 .page {
-  background: #f0f2f5;
+  background: var(--ky-paper);
   padding: 0;
 
   .gva-card-box {
@@ -103,14 +103,14 @@ export default {
 
       &-dot {
         font-size: 16px;
-        color: #6B7687;
+        color: var(--ky-text-3);
         margin-top: 24px;
       }
 
       &-rows {
         // margin-top: 15px;
         margin-top: 18px;
-        color: #6B7687;
+        color: var(--ky-text-3);
         width: 600px;
         align-items: center;
       }
@@ -138,7 +138,7 @@ export default {
 
   .card-header {
     padding-bottom: 20px;
-    border-bottom: 1px solid #e8e8e8;
+    border-bottom: 1px solid var(--ky-line);
   }
 
   .quick-entrance-title {
