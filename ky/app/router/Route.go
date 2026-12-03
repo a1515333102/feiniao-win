@@ -13,6 +13,7 @@ import (
 	zhTranslations "github.com/go-playground/validator/v10/translations/zh"
 
 	"server/app/global"
+	"server/app/logic/console"
 	"server/app/models/old/response"
 	"server/app/monitoring"
 	"server/app/router/admin"
@@ -26,8 +27,14 @@ import (
 )
 
 func InitRouters() *gin.Engine {
+	//日志统一走控制台写端:网页控制台与黑窗口都能看到同一份输出
+	gin.DefaultWriter = console.W输出()
+
 	if !(global.GVA_Viper.GetInt("系统模式") == 1056795985) {
-		gin.DefaultWriter = io.Discard
+		//访问日志开关: config.json 里 "访问日志": true 时保留 HTTP 访问日志,默认丢弃
+		if !global.GVA_Viper.GetBool("访问日志") {
+			gin.DefaultWriter = io.Discard
+		}
 		gin.SetMode(gin.ReleaseMode)
 	}
 
@@ -36,6 +43,8 @@ func InitRouters() *gin.Engine {
 
 	局_路由.Use(middleware.Cors())
 	局_路由.Use(middleware.T统一恐慌恢复())
+	//收发日志:把每个业务请求的入参与返回打成明文,直接显示在控制台
+	局_路由.Use(middleware.S收发日志())
 	局_路由.Use(monitoring.Q监控.Q监控中间件())
 
 	局_公开分组 := 局_路由.Group("")

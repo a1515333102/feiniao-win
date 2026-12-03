@@ -143,7 +143,11 @@ func (k *Api快验_类) Q取Token() bool {
 	}
 
 	if len(k.J_Token) == 0 {
-		k.集_错误信息 = "获取到Token错误"
+		局_提示 := k.集_错误信息
+		if 局_提示 == "" {
+			局_提示 = "上游未返回Token"
+		}
+		k.集_错误信息 = "获取Token失败:" + 局_提示
 		return false
 	}
 	return true

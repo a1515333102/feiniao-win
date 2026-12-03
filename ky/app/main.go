@@ -3,6 +3,8 @@ package app
 import (
 	"context"
 	"fmt"
+	"os"
+	"path/filepath"
 	"runtime/debug"
 	"time"
 
@@ -18,14 +20,24 @@ import (
 	"server/app/logic/common/lastTimeBuffer"
 	rmbPayLogic "server/app/logic/common/rmbPay"
 	"server/app/logic/common/setting"
+	"server/app/logic/console"
 	"server/app/logic/webSocket"
 	"server/app/router"
 	"server/app/router/userSafetyApi"
+	"server/app/ui"
 )
 
-// Z主程序_运行 初始化应用基础设施并启动 HTTP 服务。
+// Z主程序_运行 初始化应用基础设施,创建桌面控制台窗口并启动 HTTP 服务。
 func Z主程序_运行() {
 	defer 主程序_捕获致命错误()
+
+	//最早接管标准输出:之后的 fmt/log 与 gin 访问日志都会汇总到窗口
+	console.K开始捕获()
+	程序, 错误 := os.Executable()
+	if 错误 == nil {
+		console.T初始化日志文件(filepath.Join(filepath.Dir(程序), "logs"))
+	}
+	console.T设置回调(ui.T推送)
 
 	global.GVA_Viper = bootstrap.P配置_初始化()
 	主程序_初始化缓存()
@@ -33,7 +45,20 @@ func Z主程序_运行() {
 	defer 局_关闭数据库()
 	主程序_初始化定时任务()
 	bootstrap.InitWebSocket()
-	bootstrap.F服务_运行(router.InitRouters())
+
+	数据库 := "未连接"
+	if global.GVA_DB != nil {
+		数据库 = "已连接"
+	}
+	ui.T设置状态(global.X系统信息.B版本号当前, global.GVA_CONFIG.Port, os.Getpid(), 数据库)
+
+	//HTTP 服务放到后台,主线程留给窗口消息循环
+	go bootstrap.F服务_运行(router.InitRouters())
+
+	ui.T运行()
+
+	Z主程序_停止()
+	console.T刷新日志()
 }
 
 // Z主程序_停止 停止定时任务和 HTTP 服务。

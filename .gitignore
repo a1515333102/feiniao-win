@@ -48,5 +48,12 @@ dist/*.log
 Thumbs.db
 desktop.ini
 
+# ===== 桌面启动器（launcher/）构建产物 =====
+launcher/bin/
+launcher/obj/
+launcher/publish/
+# 启动器运行时生成的日志
+dist/logs/
+
 # ===== 工作目录数据 =====
 .workbuddy/

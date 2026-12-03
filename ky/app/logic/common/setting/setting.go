@@ -2,6 +2,7 @@ package setting
 
 import (
 	. "EFunc/utils"
+	"errors"
 	jsoniter "github.com/json-iterator/go"
 	"net/url"
 	"server/app/global"
@@ -11,7 +12,10 @@ import (
 )
 
 func Z文本(配置名 string, 配置值 interface{}) error {
-
+	// 数据库未连接时直接返回,避免 *global.GVA_DB 解引用 nil 崩溃
+	if global.GVA_DB == nil {
+		return errors.New("数据库未连接")
+	}
 	db := service.S_Setting{}
 	jsonStr, err := jsoniter.Marshal(配置值)
 	if err != nil {
@@ -29,6 +33,10 @@ func Z文本(配置名 string, 配置值 interface{}) error {
 // T 为泛型  繁殖值t 必须为已经创建好的值,不能仅声明,否则可能出错空指针
 func Q获取配置[T any](配置名 string) (T, error) {
 	var 配置值 T
+	// 数据库未连接时返回零值+错误,调用方按默认值处理(如 Q系统设置),避免 nil 指针崩溃
+	if global.GVA_DB == nil {
+		return 配置值, errors.New("数据库未连接")
+	}
 	if temp, ok := global.H缓存.Get("config." + 配置名); ok {
 		if 配置值, ok = temp.(T); ok {
 			return 配置值, nil

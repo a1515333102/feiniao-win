@@ -33,19 +33,39 @@ func (k *Api快验_类) 通讯(postJson map[string]interface{}) (*fastjson.Value
 
 	响应, err := fastjson.Parse(局_文本)
 
-	if err != nil || !k.X响应校验时间状态(postJson, 响应) { //如果结果解析失败,或时间,状态码错误,直接返回假
+	if err != nil {
+		k.集_错误信息 = "响应解析失败:" + 局_文本
+		return nil, false
+	}
+	// 上游的业务提示放在 Note 字段(不是 Msg),先记下来,后面接口判断 Data 为空时能带出真实原因
+	if 局_提示 := k.Q取上游提示(响应); 局_提示 != "" {
+		k.集_错误信息 = 局_提示
+	}
+	if !k.X响应校验时间状态(postJson, 响应) { //如果结果解析失败,或时间,状态码错误,直接返回假
 		return nil, false
 	}
 	return 响应, true
+}
+
+// Q取上游提示 快验服务器统一用 Note 返回业务提示,老版本部分字段用 Msg,两个都取
+func (k *Api快验_类) Q取上游提示(响应 *fastjson.Value) string {
+	if 响应 == nil {
+		return ""
+	}
+	if s := string(响应.GetStringBytes("Note")); s != "" {
+		return s
+	}
+	return string(响应.GetStringBytes("Msg"))
 }
 
 /*
  */
 func (k *Api快验_类) X响应校验时间状态(请求 map[string]interface{}, 响应 *fastjson.Value) bool {
 
-	if 请求["Status"].(int64) != 响应.GetInt64("Status") {
+	局_请求Status, _ := 请求["Status"].(int64)
+	if 局_请求Status != 响应.GetInt64("Status") {
 		k.集_错误代码 = 响应.GetInt("Status")
-		k.集_错误信息 = string(响应.GetStringBytes("Msg"))
+		k.集_错误信息 = k.Q取上游提示(响应)
 		return false
 	}
 	局_临时, ok := 请求["Time"].(int64)
@@ -58,12 +78,12 @@ func (k *Api快验_类) X响应校验时间状态(请求 map[string]interface{},
 	局_耗时 := 局_临时 - 响应.GetInt64("Time")
 
 	if 局_耗时 > 1800 { // ' 发包和收包时间超过30分钟,就有点不对了吧,和服务器时间再差也不会差这么多
-		if string(响应.GetStringBytes("Msg")) == "" {
-			k.集_错误信息 = "封包时间异常"
+		if k.Q取上游提示(响应) == "" {
+			k.集_错误信息 = "封包时间异常(本机时间与服务器相差超过30分钟,请校准系统时间)"
 			k.集_错误代码 = 107
 		} else {
 			k.集_错误代码 = 响应.GetInt("Status")
-			k.集_错误信息 = string(响应.GetStringBytes("Msg"))
+			k.集_错误信息 = k.Q取上游提示(响应)
 		}
 	}
 	return true
@@ -135,28 +155,47 @@ type Result struct {
 func (k *Api快验_类) 发包并返回解密(post内容 string) string {
 	var 局_返回 string
 	//耗时 := time.Now().UnixMilli()
-	client := req.C().SetTimeout(60 * time.Second).EnableInsecureSkipVerify() //.DevMode()
+	// 超时从60秒收到10秒:授权服务器一旦不可达,后台请求不该被拖住3分钟
+	client := req.C().SetTimeout(10 * time.Second).EnableInsecureSkipVerify() //.DevMode()
 
 	//网管 应用认证
 	//client.WrapRoundTripFunc(k.腾讯云Api网关认证中间件)
 	client.WrapRoundTripFunc(k.阿里云Api网关认证中间件)
-	//循环3次 容错处理
-	for I := 0; I < 3; I++ {
-		resp, _ := client.R().
+	var 局_最后错误 string
+	//循环2次 容错处理
+	for I := 0; I < 2; I++ {
+		resp, err := client.R().
 			SetHeader("Token", k.J_Token).
 			SetBodyString(post内容).
 			Post(k.集_AppWeb)
+		if err != nil || resp == nil {
+			if err != nil {
+				局_最后错误 = err.Error()
+			} else {
+				局_最后错误 = "空响应"
+			}
+			局_返回 = ""
+			if I == 0 {
+				time.Sleep(1 * time.Second) // 延迟1秒在重试
+			}
+			continue
+		}
 		局_返回 = resp.String()
 		if 局_返回 != "" {
 			//不为空就跳出
 			break
 		}
-		fmt.Printf("Time:%s:通讯异常容错计次:%d\n", time.Now().String(), I)
-		time.Sleep(2 * time.Second) // 延迟2秒在重试
+		if I == 0 {
+			time.Sleep(1 * time.Second) // 延迟1秒在重试
+		}
 	}
 	//fmt.Printf("通讯耗时:%d\n", time.Now().UnixMilli()-耗时)
 	if 局_返回 == "" {
-		k.集_错误信息 = "请求失败,可能以下原因,电脑时间不准确或无网络连接，请校准时间后尝试重启软件."
+		if 局_最后错误 != "" {
+			k.集_错误信息 = "请求授权服务器失败(" + k.集_AppWeb + "):" + 局_最后错误
+		} else {
+			k.集_错误信息 = "请求授权服务器失败:无响应,请检查服务器能否访问 " + k.集_AppWeb + ",以及系统时间是否准确"
+		}
 		k.集_错误代码 = 0
 		return ""
 	}
