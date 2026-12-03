@@ -1,0 +1,1 @@
+import{s}from"./request-416b5190.js";import{取 as t}from"./index-f4b5992f.js";const o=t()+"/base/",e=t=>s({url:o+"initDB",method:"post",data:t}),r=()=>s({url:o+"checkDB",method:"post"});export{r as c,e as i};

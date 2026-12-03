@@ -1,0 +1,296 @@
+/**
+ * 用户中心（uni-app 移动端）—— 视觉主题覆盖层
+ *
+ * 说明：这套前端是从官方二进制提取的 uni-app 编译产物，没有源码。
+ * 不改动任何原文件，只在 index.html 里追加引用本文件，
+ * 用高权重选择器把默认蓝白改成与管理后台一致的
+ * 「暖白纸感 + 琥珀强调 + 2px 方块」体系。
+ *
+ * 注意：原样式带 [data-v-xxx] 作用域属性，
+ * 这里统一用 .el-auth-xx.el-auth-xx 双重类名提权，并辅以 !important。
+ *
+ * 修改本文件后需要重新 go build（文件走 //go:embed）。
+ */
+
+:root:root,
+:root {
+  --ky-paper: #f4f2ed;
+  --ky-surface: #ffffff;
+  --ky-surface-2: #fbf9f5;
+
+  --ky-text: #1b2024;
+  --ky-text-2: #4a5259;
+  --ky-text-3: #8b8880;
+  --ky-placeholder: #a9a49a;
+
+  --ky-line: #e2ddd2;
+  --ky-line-soft: #efebe2;
+  --ky-line-strong: #d2ccc0;
+
+  --ky-accent: #c4820e;
+  --ky-accent-deep: #9d680b;
+  --ky-accent-soft: #f9f3e7;
+
+  --ky-danger: #c0392b;
+  --ky-success: #2f7a55;
+
+  --ky-r: 2px;
+  --ky-font-mono: "SFMono-Regular", "JetBrains Mono", "Cascadia Mono",
+    "DejaVu Sans Mono", Consolas, monospace;
+}
+
+/* ============================================================
+   页面底：原来的冷灰 #f2f3f5 → 暖白纸感，附极淡网格
+   ============================================================ */
+.el-auth-page.el-auth-page {
+  background-color: var(--ky-paper) !important;
+  background-image: linear-gradient(
+      to right,
+      rgba(27, 32, 36, 0.024) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(27, 32, 36, 0.024) 1px, transparent 1px) !important;
+  background-size: 28px 28px !important;
+}
+
+/* 卡片：白底 + 暖线 + 2px 圆角，去掉原来的 #ebeef5 冷边 */
+.el-auth-card.el-auth-card {
+  background: var(--ky-surface) !important;
+  border: 1px solid var(--ky-line) !important;
+  border-radius: var(--ky-r) !important;
+  box-shadow: 0 1px 2px rgba(27, 32, 36, 0.05),
+    0 12px 32px -16px rgba(27, 32, 36, 0.18) !important;
+  position: relative;
+  overflow: visible !important;
+}
+
+/* 卡片顶部琥珀刻度，交代品牌色 */
+.el-auth-card.el-auth-card::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  width: 48px;
+  height: 2px;
+  background: var(--ky-accent);
+}
+
+/* 头部 logo 底色：淡蓝圆 → 暖白细框 */
+.el-auth-logo.el-auth-logo {
+  background: var(--ky-accent-soft) !important;
+  border: 1px solid rgba(196, 130, 14, 0.28) !important;
+  border-radius: 50% !important;
+}
+
+/* 提示文案层级 */
+.el-auth-tip.el-auth-tip {
+  color: var(--ky-text-3) !important;
+}
+
+/* ============================================================
+   输入行：暖线描边，聚焦转琥珀
+   ============================================================ */
+.el-auth-item.el-auth-item {
+  background: var(--ky-surface-2) !important;
+  border: 1px solid var(--ky-line) !important;
+  border-radius: var(--ky-r) !important;
+  transition: border-color 160ms ease, background-color 160ms ease !important;
+}
+
+.el-auth-item.el-auth-item:focus-within {
+  background: var(--ky-surface) !important;
+  border-color: var(--ky-accent) !important;
+}
+
+.el-auth-item__input.el-auth-item__input {
+  color: var(--ky-text) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 输入框内 placeholder */
+.el-auth-item uni-input .uni-input-placeholder,
+.el-auth-item .uni-input-placeholder {
+  color: var(--ky-placeholder) !important;
+}
+
+/* 验证码小按钮：淡蓝块 → 暖白细框 */
+.el-auth-code.el-auth-code {
+  color: var(--ky-accent) !important;
+  background: var(--ky-accent-soft) !important;
+  border: 1px solid rgba(196, 130, 14, 0.28) !important;
+  border-radius: var(--ky-r) !important;
+}
+
+.el-auth-code.el-auth-code:active {
+  background: var(--ky-accent) !important;
+  color: #fff !important;
+  border-color: var(--ky-accent) !important;
+}
+
+.el-auth-code.is-disabled.el-auth-code {
+  color: #bdb8ad !important;
+  background: var(--ky-surface-2) !important;
+  border-color: var(--ky-line-soft) !important;
+}
+
+/* ============================================================
+   主按钮：蓝色 → 琥珀，方块感 + 字距
+   ============================================================ */
+.el-auth-submit.el-auth-submit {
+  background: var(--ky-accent) !important;
+  border: 1px solid var(--ky-accent) !important;
+  border-radius: var(--ky-r) !important;
+  color: #fff !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.08em;
+  box-shadow: 0 6px 16px -8px rgba(196, 130, 14, 0.6);
+}
+
+.el-auth-submit.el-auth-submit:active,
+.el-auth-submit--active.el-auth-submit--active {
+  background: var(--ky-accent-deep) !important;
+  border-color: var(--ky-accent-deep) !important;
+}
+
+/* ============================================================
+   底部链接 / 协议 / 下载按钮
+   ============================================================ */
+.el-auth-link.el-auth-link {
+  color: var(--ky-text-2) !important;
+  text-decoration: none;
+}
+
+.el-auth-link.el-auth-link:active {
+  color: var(--ky-accent) !important;
+}
+
+.el-auth-divider.el-auth-divider {
+  color: var(--ky-line-strong) !important;
+}
+
+.el-auth-agreement.el-auth-agreement {
+  color: var(--ky-text-3) !important;
+}
+
+.el-auth-download-btn.el-auth-download-btn {
+  background: transparent !important;
+  border: 1px solid var(--ky-line) !important;
+  border-radius: var(--ky-r) !important;
+  color: var(--ky-text-2) !important;
+}
+
+.el-auth-download-btn.el-auth-download-btn:active {
+  background: var(--ky-accent-soft) !important;
+  border-color: rgba(196, 130, 14, 0.4) !important;
+  color: var(--ky-accent-deep) !important;
+}
+
+/* ============================================================
+   登录后的内页：uni-app 里的 Element Plus 与通用块
+   ============================================================ */
+
+/* 顶部导航条 */
+.uni-page-head .uni-page-head {
+  background: var(--ky-surface) !important;
+  border-bottom: 1px solid var(--ky-line) !important;
+}
+
+.uni-page-head .uni-page-head__title,
+.uni-page-head .uni-title-text {
+  color: var(--ky-text) !important;
+  font-weight: 600 !important;
+}
+
+/* 底部 tabbar */
+.uni-tabbar .uni-tabbar {
+  background: var(--ky-surface) !important;
+  border-top: 1px solid var(--ky-line) !important;
+}
+
+.uni-tabbar-border {
+  background-color: var(--ky-line) !important;
+}
+
+/* Element Plus 主色 */
+.el-button--primary {
+  background-color: var(--ky-accent) !important;
+  border-color: var(--ky-accent) !important;
+  border-radius: var(--ky-r) !important;
+}
+
+.el-button--primary:active {
+  background-color: var(--ky-accent-deep) !important;
+  border-color: var(--ky-accent-deep) !important;
+}
+
+.el-button {
+  border-radius: var(--ky-r) !important;
+}
+
+.el-card {
+  border-color: var(--ky-line) !important;
+  border-radius: var(--ky-r) !important;
+}
+
+/* 列表项、分割线 */
+.el-cell,
+.el-table td.el-table__cell {
+  border-bottom-color: var(--ky-line-soft) !important;
+}
+
+.el-table th.el-table__cell {
+  background-color: var(--ky-surface-2) !important;
+  color: var(--ky-text-3) !important;
+  border-bottom-color: var(--ky-line) !important;
+}
+
+/* 树选中态 */
+.el-tree-node__content {
+  background: transparent;
+}
+
+.el-tree-node.is-current > .el-tree-node__content {
+  background: var(--ky-accent-soft) !important;
+  color: var(--ky-accent-deep) !important;
+}
+
+/* 输入类统一暖线 */
+.el-input__wrapper,
+.el-textarea__inner {
+  box-shadow: 0 0 0 1px var(--ky-line) inset !important;
+  border-radius: var(--ky-r) !important;
+  background: var(--ky-surface-2) !important;
+}
+
+.el-input__wrapper.is-focus {
+  box-shadow: 0 0 0 1px var(--ky-accent) inset !important;
+  background: var(--ky-surface) !important;
+}
+
+/* 弹窗 */
+.el-dialog,
+.uni-modal {
+  border-radius: var(--ky-r) !important;
+}
+
+.el-dialog__header {
+  border-bottom: 1px solid var(--ky-line-soft) !important;
+  padding-bottom: 14px !important;
+  margin-right: 0 !important;
+}
+
+.el-dialog__title {
+  color: var(--ky-text) !important;
+  font-weight: 600 !important;
+}
+
+/* 滚动条（移动端一般不可见，桌面预览时生效） */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 136, 128, 0.32);
+  border-radius: 3px;
+}
