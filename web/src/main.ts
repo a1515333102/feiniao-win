@@ -1,5 +1,6 @@
 import {createApp} from 'vue'
 import './style.css'
+import './styles/theme.scss'   // 视觉令牌 + Element Plus 主题覆盖（只改样式，不动逻辑）
 import './utils/gt4.js'
 import App from './App.vue'
 import router from "@/router";

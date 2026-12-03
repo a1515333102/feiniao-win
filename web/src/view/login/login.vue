@@ -1,16 +1,47 @@
 <template>
   <div id="userLayout">
-    <div class="login_panel">
-      <div class="login_panel_form" :style="is移动端()?'padding: 30px 2px 30px 2px;':'padding: 30px 40px 30px 40px;'">
-        <div class="login_panel_form_title">
-          <img
-              class="login_panel_form_title_logo"
-              src="@/assets/logo4_128_128.png"
-              alt
-          >
-          <p class="login_panel_form_title_p">{{ Store.state.serverName }}</p>
+    <!-- 跨页布局：左墨右纸。移动端只保留右侧，避免竖排字占掉半屏 -->
+    <div class="login_shell">
+
+      <!-- ============ 左：墨色刊头 ============ -->
+      <aside class="login_mast" aria-hidden="true">
+        <span class="login_mast_ghost">475</span>
+
+        <div class="login_mast_head">
+          <img class="login_mast_logo" src="@/assets/logo4_128_128.png" alt="">
+          <span class="login_mast_label">ADMIN&nbsp;CONSOLE</span>
         </div>
-        <el-form
+
+        <div class="login_mast_body">
+          <!-- 竖排大字：整页最强的视觉锚点 -->
+          <h1 class="login_mast_word">飞鸟快验</h1>
+          <p class="login_mast_note">
+            卡密签发<span class="sep">/</span>设备授权<span class="sep">/</span>代理分销
+          </p>
+        </div>
+
+        <span class="login_mast_seal">验</span>
+
+        <ul class="login_mast_meta">
+          <li><span>VERSION</span><b>v1.0.551</b></li>
+          <li><span>PORT</span><b>18888</b></li>
+          <li><span>SERVICE</span><b class="is-live">ONLINE</b></li>
+        </ul>
+      </aside>
+
+      <!-- ============ 右：表单页 ============ -->
+      <section class="login_pane">
+        <div class="login_form_wrap">
+
+          <p class="login_eyebrow">
+            <i class="login_eyebrow_rule"></i>
+            SIGN&nbsp;IN&nbsp;&nbsp;/&nbsp;&nbsp;管理员登录
+          </p>
+
+          <h2 class="login_title">{{ Store.state.serverName }}</h2>
+          <p class="login_sub">请输入管理员凭据以继续</p>
+
+          <el-form
             ref="loginForm"
             :model="loginFormData"
             :rules="rules"
@@ -85,23 +116,19 @@
             </el-button>
           </el-form-item>
         </el-form>
-      </div>
-      <div class="login_panel_right"/>
-      <div class="login_panel_foot">
-        <div class="links">
-          <!--底部版权信息提示-->
-          <!--底部版权信息提示-->
-          <!--底部版权信息提示-->
-          <!-- 其他底部内容 -->
 
+          <!-- 页脚：备案与版本，压在表单下方而不是绝对定位到视口底 -->
+          <div class="login_foot">
+            <span class="login_foot_ver">飞鸟快验 · v1.0.551</span>
+            <el-link
+                href="https://beian.miit.gov.cn"
+                target="_blank"
+                type="info"
+                class="login_foot_icp"
+            >{{ Store.state.备案号 }}</el-link>
+          </div>
         </div>
-        <div class="copyright">
-          <!--          <BottomInfo />-->
-          <el-button text></el-button>
-          <el-link href="https://beian.miit.gov.cn" target="_blank" type="info">{{  Store.state.备案号 }}</el-link>
-          <a target="_blank"></a>
-        </div>
-      </div>
+      </section>
     </div>
   </div>
 
@@ -300,6 +327,6 @@ const checkInit = async () => {
   bottom: 2px;  // 修改这里，从 top 改为 bottom
   cursor: pointer;
   font-size: 25px;
-  color: #409EFF;
+  color: var(--ky-accent);
 }
 </style>

@@ -1,98 +1,643 @@
+/* ============================================================================
+   登录页 —— 杂志跨页（Editorial Spread）
+   左：墨色刊头，竖排大字 + 幽灵期号 + 元数据栏
+   右：纸张表单，眉标 + 大标题 + 发丝线输入组
+   配比：墨 55% / 纸 45% / 朱砂点缀
+   只改视觉，不动任何登录 / 验证码逻辑。
+   ========================================================================== */
+
 #userLayout {
-    margin: 0;
-    padding: 0;
-    background-image: url("@/assets/login_background.jpg");
-    background-size: cover;
-    width: 100%;
+  --pg-ink: #12171b;
+  --pg-ink-2: #1a2127;
+  --pg-paper: #f4f2ed;
+  --pg-paper-2: #efebe2;
+  --pg-rule: #e2ddd2;
+  --pg-text: #1b2024;
+  --pg-text-2: #4a5259;
+  --pg-text-3: #8b8880;
+  --pg-seal: #c4820e;
+  --pg-seal-deep: #9d680b;
+
+  position: relative;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--pg-paper);
+}
+
+/* ---------- 跨页骨架 ---------- */
+.login_shell {
+  display: grid;
+  grid-template-columns: minmax(340px, 46fr) 54fr;
+  width: 100%;
+  height: 100%;
+}
+
+/* ============================================================================
+   左：墨色刊头
+   ========================================================================== */
+.login_mast {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 40px 44px 34px;
+  background: var(--pg-ink);
+  color: #f4f2ed;
+
+  /* 极淡斜纹，避免墨面死平 */
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0 19px,
+      rgba(244, 242, 237, 0.018) 19px 20px
+    );
+  }
+
+  /* 右缘一道渐隐竖线，作为跨页中缝 */
+  &::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 1px;
     height: 100%;
-    position: relative;
-    .input-icon {
-        padding-right: 6px;
-        padding-top: 4px;
-    }
-    .login_panel {
-        position: absolute;
-        top: 3vh;
-        left: 2vw;
-        width: 96vw;
-        height: 94vh;
-        background-color: rgba(255, 255, 255, .8);
-        border-radius: 10px;
-        display: flex;
-        align-items: center;
-        justify-content: space-evenly;
-        .login_panel_right {
-            background-image: url("@/assets/login_left.svg");
-            background-size: cover;
-            width: 40%;
-            height: 60%;
-            float: right !important;
-        }
-        .login_panel_form {
-            width: 350px;
-
-            background-color: #fff;
-            border-radius: 10px;
-            box-shadow: 2px 3px 7px rgba(0, 0, 0, .2);
-            .login_panel_form_title {
-                display: flex;
-                align-items: center;
-                margin: 30px 0;
-                .login_panel_form_title_logo {
-                    width: 90px;
-                    height: 72px;
-                }
-                .login_panel_form_title_p {
-                    font-size: 40px;
-                    padding-left: 20px;
-                }
-            }
-            .vPicBox {
-                padding: 0px 0px 0px 0px;
-                display: flex;
-                justify-content: center; // 水平居中
-                align-items: center; // 垂直居中
-
-                border: 1px solid #000; // 添加1px的黑色边框
-            }
-        }
-        .login_panel_foot {
-            position: absolute;
-            bottom: 20px;
-            .links {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                .link-icon {
-                    width: 30px;
-                    height: 30px;
-                }
-            }
-            .copyright {
-                color: #777777;
-                margin-top: 5px;
-            }
-        }
-    }
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(244, 242, 237, 0.16) 22%,
+      rgba(244, 242, 237, 0.16) 78%,
+      transparent
+    );
+  }
 }
 
-//小屏幕不显示右侧，将登录框居中
-@media (max-width: 750px) {
-    .login_panel_right {
-        display: none;
-    }
-    .login_panel {
-        width: 100vw;
-        height: 100vh;
-        top: 0;
-        left: 0;
-    }
-    .login_panel_form {
-        width: 100%;
-    }
+/* 幽灵期号：描边大字，压在右上角并被裁切 */
+.login_mast_ghost {
+  position: absolute;
+  top: -3.2rem;
+  right: -1.4rem;
+  font-family: var(--ky-font-mono);
+  font-size: clamp(11rem, 21vw, 17rem);
+  font-weight: 600;
+  line-height: 0.76;
+  letter-spacing: -0.07em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(244, 242, 237, 0.085);
+  pointer-events: none;
+  user-select: none;
 }
 
+/* ---------- 刊头：logo + 英文标签 ---------- */
+.login_mast_head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
 
-/*
-  powerBy : bypanghu@163.com
-*/
+.login_mast_logo {
+  width: 30px;
+  height: 30px;
+  object-fit: contain;
+  filter: grayscale(1) brightness(2.4) contrast(0.8);
+  opacity: 0.9;
+}
+
+.login_mast_label {
+  font-family: var(--ky-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: rgba(244, 242, 237, 0.44);
+}
+
+/* ---------- 竖排大字 ---------- */
+.login_mast_body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 26px;
+  /* 只在顶部吃掉剩余空间，印章与元数据栏紧跟其后，形成"正文—印章—栏"的阅读顺序 */
+  margin-top: auto;
+  margin-bottom: 0;
+  padding-bottom: 28px;
+}
+
+.login_mast_word {
+  /* 竖排：从右往左，每字独立成行 */
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--ky-font-serif);
+  font-size: clamp(2.6rem, 5.2vw, 4.4rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  margin: 0;
+  color: #f4f2ed;
+
+  /* 末字用描边，制造重量的对比 */
+  &::after {
+    content: "";
+  }
+}
+
+.login_mast_note {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  margin: 0;
+  padding-top: 0.4em;
+  font-size: 11px;
+  line-height: 1.9;
+  letter-spacing: 0.32em;
+  color: rgba(244, 242, 237, 0.42);
+
+  .sep {
+    color: var(--pg-seal);
+    padding: 0 0.3em;
+  }
+}
+
+/* ---------- 底部元数据栏 ---------- */
+.login_mast_meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid rgba(244, 242, 237, 0.14);
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 14px 20px 0 0;
+
+    & + li {
+      padding-left: 20px;
+      border-left: 1px solid rgba(244, 242, 237, 0.14);
+    }
+  }
+
+  span {
+    font-family: var(--ky-font-mono);
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    color: rgba(244, 242, 237, 0.34);
+  }
+
+  b {
+    font-family: var(--ky-font-mono);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: rgba(244, 242, 237, 0.82);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* 在线状态点：唯一的小绿点，语义而非装饰 */
+  .is-live {
+    color: #7fb495;
+
+    &::before {
+      content: "";
+      display: inline-block;
+      width: 5px;
+      height: 5px;
+      margin-right: 6px;
+      border-radius: 50%;
+      background: #7fb495;
+      box-shadow: 0 0 0 3px rgba(127, 180, 149, 0.16);
+      vertical-align: 1px;
+    }
+  }
+}
+
+/* ---------- 朱砂印章：斜压在竖排字与元数据栏之间 ----------
+   用定位在正文下方而不是绝对贴底，避免窄屏与元数据栏相撞 */
+.login_mast_seal {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 62px;
+  height: 62px;
+  margin: 0 0 22px;
+  font-family: var(--ky-font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: rgba(196, 130, 14, 0.62);
+  border: 2px solid rgba(196, 130, 14, 0.62);
+  border-radius: 2px;
+  transform: rotate(-9deg);
+  /* 印泥不均：斜向细纹 */
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 3px,
+    rgba(196, 130, 14, 0.06) 3px 4px
+  );
+  pointer-events: none;
+}
+
+/* ============================================================================
+   右：表单页
+   ========================================================================== */
+.login_pane {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px clamp(24px, 6vw, 76px);
+  overflow-y: auto;
+
+  /* 纸面网格：极淡，只在空白处可见 */
+  background-image: linear-gradient(
+      to right,
+      rgba(27, 32, 36, 0.022) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(27, 32, 36, 0.022) 1px, transparent 1px);
+  background-size: 30px 30px;
+}
+
+.login_form_wrap {
+  width: 100%;
+  max-width: 372px;
+  animation: ky-pane-in 560ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* ---------- 眉标 ---------- */
+.login_eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 22px;
+  font-family: var(--ky-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--pg-text-3);
+}
+
+.login_eyebrow_rule {
+  display: block;
+  width: 24px;
+  height: 1px;
+  background: var(--pg-seal);
+  flex-shrink: 0;
+}
+
+/* ---------- 标题区 ---------- */
+.login_title {
+  margin: 0 0 8px;
+  font-family: var(--ky-font-serif);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.028em;
+  color: var(--pg-text);
+  /* 两行截断，避免超长服务器名把版式顶歪 */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.login_sub {
+  margin: 0 0 30px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--pg-rule);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--pg-text-3);
+}
+
+/* ============================================================================
+   Element Plus 控件：发丝线描边 + 方角
+   ========================================================================== */
+:deep(.el-form-item) {
+  margin-bottom: 16px;
+}
+
+:deep(.el-input__wrapper) {
+  padding: 5px 13px;
+  background: #fbf9f5;
+  border-radius: 2px;
+  box-shadow: 0 0 0 1px var(--pg-rule) inset;
+  transition: box-shadow 160ms ease, background-color 160ms ease;
+
+  &:hover {
+    box-shadow: 0 0 0 1px #d2ccc0 inset;
+  }
+
+  &.is-focus {
+    background: #fff;
+    box-shadow: 0 0 0 1px var(--pg-seal) inset,
+      0 0 0 4px rgba(196, 130, 14, 0.09);
+  }
+}
+
+:deep(.el-input__inner) {
+  height: 40px;
+  font-size: 14px;
+  color: var(--pg-text);
+  letter-spacing: 0.01em;
+
+  &::placeholder {
+    color: #a9a49a;
+  }
+}
+
+/* 输入框后缀图标 */
+:deep(.el-input__suffix) {
+  color: var(--pg-text-3);
+}
+
+/* ---------- 主按钮：朱砂实心，方块，字距拉开 ---------- */
+:deep(.el-button--primary) {
+  height: 46px;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  border-radius: 2px;
+  background: var(--pg-seal);
+  border-color: var(--pg-seal);
+  color: #fff;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    transform 160ms ease;
+
+  &:hover,
+  &:focus {
+    background: var(--pg-seal-deep);
+    border-color: var(--pg-seal-deep);
+  }
+
+  &:active {
+    transform: translateY(1px);
+  }
+}
+
+/* 校验报错文字：贴左，小号，不与输入框抢空间 */
+:deep(.el-form-item__error) {
+  padding-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.01em;
+}
+
+/* ============================================================================
+   点选验证码
+   原实现把 336×192 的图直接内联，这里给容器加边框与提示，图本身不动
+   ========================================================================== */
+.vPicBox {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--pg-rule);
+  border-radius: 2px;
+  overflow: hidden;
+  background: var(--pg-paper-2);
+
+  /* 左上角提示条，说明这是点选验证 */
+  &::before {
+    content: "依次点击图中文字";
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 3;
+    padding: 3px 9px;
+    font-family: var(--ky-font-mono);
+    font-size: 9px;
+    letter-spacing: 0.14em;
+    color: #fff;
+    background: rgba(18, 23, 27, 0.72);
+    pointer-events: none;
+  }
+}
+
+/* 刷新图标：移到右上，加底衬，避免压在验证码内容上 */
+.refresh-icon {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  bottom: auto;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  color: var(--pg-seal);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid var(--pg-rule);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease;
+
+  &:hover {
+    background: var(--pg-seal);
+    color: #fff;
+    border-color: var(--pg-seal);
+  }
+}
+
+/* ============================================================================
+   表单下方页脚
+   ========================================================================== */
+.login_foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--pg-rule);
+}
+
+.login_foot_ver {
+  font-family: var(--ky-font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--pg-text-3);
+}
+
+.login_foot_icp {
+  font-size: 11px !important;
+  color: var(--pg-text-3) !important;
+  transition: color 160ms ease;
+
+  &:hover {
+    color: var(--pg-seal) !important;
+  }
+}
+
+/* ============================================================================
+   入场
+   ========================================================================== */
+@keyframes ky-pane-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ============================================================================
+   响应式
+   1100 以下：竖排大字占位过多，缩窄左栏
+   860 以下：拆成上下两段，墨头压成一条横带
+   640 以下：墨头只留 logo 与标签，把屏幕全给表单
+   ========================================================================== */
+
+@media (max-width: 1100px) {
+  .login_shell {
+    grid-template-columns: minmax(240px, 38fr) 62fr;
+  }
+
+  .login_mast {
+    padding: 32px 30px 28px;
+  }
+
+  .login_mast_word {
+    font-size: clamp(2rem, 4.4vw, 3.2rem);
+  }
+
+  .login_mast_seal {
+    width: 52px;
+    height: 52px;
+    margin: 0 0 16px;
+    font-size: 22px;
+  }
+
+  .login_mast_meta {
+    li {
+      padding-right: 14px;
+
+      & + li {
+        padding-left: 14px;
+      }
+    }
+  }
+}
+
+@media (max-width: 860px) {
+  #userLayout {
+    overflow-y: auto;
+  }
+
+  .login_shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr;
+    height: 100%;
+    min-height: 100%;
+  }
+
+  /* 墨头压成横带：竖排字取消，改横排 */
+  .login_mast {
+    padding: 22px 22px 20px;
+
+    &::after {
+      display: none;
+    }
+  }
+
+  .login_mast_ghost {
+    top: -1.6rem;
+    right: -0.6rem;
+    font-size: 8rem;
+  }
+
+  .login_mast_body {
+    margin: 18px 0 0;
+  }
+
+  .login_mast_word {
+    writing-mode: horizontal-tb;
+    font-size: 30px;
+    letter-spacing: 0.04em;
+  }
+
+  .login_mast_note {
+    writing-mode: horizontal-tb;
+    padding-top: 0;
+    align-self: flex-end;
+    padding-bottom: 4px;
+    letter-spacing: 0.2em;
+  }
+
+  .login_mast_seal {
+    display: none;
+  }
+
+  .login_mast_meta {
+    li {
+      padding-top: 10px;
+    }
+  }
+
+  .login_pane {
+    align-items: flex-start;
+    padding: 30px 22px 40px;
+  }
+
+  .login_form_wrap {
+    max-width: 420px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 640px) {
+  /* 墨头只留一行标识，其余让给表单 */
+  .login_mast {
+    padding: 16px 18px;
+  }
+
+  .login_mast_body,
+  .login_mast_ghost,
+  .login_mast_meta {
+    display: none;
+  }
+
+  .login_mast_head {
+    gap: 10px;
+  }
+
+  .login_pane {
+    padding: 26px 18px 34px;
+  }
+
+  .login_title {
+    font-size: 23px;
+  }
+
+  .login_sub {
+    margin-bottom: 24px;
+    padding-bottom: 18px;
+  }
+
+  .login_foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .login_form_wrap {
+    animation: none;
+  }
+}
