@@ -7,7 +7,7 @@
   </el-badge>
 
   <el-dropdown>
-    <span class="el-dropdown-link" style="color:#0c0d0e ;font-size: 18px;">
+    <span class="el-dropdown-link" style="color:var(--ky-text) ;font-size: 18px;">
       <el-icon class="右上角图标"><User/></el-icon>  {{ is移动端() ? '' : Store.state.userInfo?.adminInfo?.User }}
       <el-icon class="el-icon--right">
         <arrow-down/>
@@ -93,7 +93,7 @@ onMounted(() => {
   margin-left: 15px;
   cursor: pointer;
   border-radius: 25px;
-  border: 2px solid #e9e9eb;
+  border: 2px solid var(--ky-line);
   padding: 3px;
 }
 

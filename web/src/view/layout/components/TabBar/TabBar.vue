@@ -145,44 +145,74 @@ const on刷新页面监控 = () => {
 
 onMounted(() => {
   on刷新页面监控()
+  // 直接刷新页面时不会触发 Route 的 watch，这里补一次，
+  // 否则首屏标签栏是空的（addITab 内部已按 path 去重，重复调用安全）
+  if (Route.name) {
+    acktiveKey.value = Route.path
+    AddTab()
+  }
 })
 </script>
 <style lang="scss">
+/* 标签栏：贴在内容区顶部，滚动时不动 */
+.breadcrumb {
+  flex-shrink: 0;
+  padding: 10px 16px 0;
+  background: var(--ky-paper);
+}
+
+.breadcrumb .el-tabs__header {
+  margin-bottom: 0;
+}
+
+.breadcrumb .el-tabs__nav-wrap::after {
+  display: none;
+}
+
+.breadcrumb .el-tabs__item .is-icon-close {
+  margin-left: 6px;
+  border-radius: 2px;
+  transition: background-color 150ms var(--ky-ease-out);
+}
+
+.breadcrumb .el-tabs__item .is-icon-close:hover {
+  background-color: rgba(196, 130, 14, 0.18);
+  color: var(--ky-accent-deep);
+}
+
 .demo-tabs {
   padding: 0;
-  color: #6b778c;
+  color: var(--ky-text-3);
   font-size: 20px;
   font-weight: 600;
   height: 42px;
-
 }
 
 .菜单_右键 {
-  background-color: #ffffff;
-  width: 90px;
+  background-color: #fff;
+  width: 108px;
   margin: 0;
-  /*边框 1px  颜色 */
-  border: 1px solid #ccc;
-  /*图层高度  3000  值大一点 会在顶层*/
+  border: 1px solid var(--ky-line);
   z-index: 3000;
-  /*定位方式 绝对定位*/
   position: absolute;
   list-style-type: none;
-  border-radius: 7px;
-  /*设置边框阴影*/
-  box-shadow: 2px 2px 3px 0 rgba(45, 75, 74, 0.6);
-  padding: 5px 0;
+  border-radius: 3px;
+  box-shadow: var(--ky-shadow-2);
+  padding: 4px 0;
   font-size: 12px;
 
   li {
     margin: 0;
-    padding: 7px 16px;
-    //设置 鼠标悬停时样式
+    padding: 8px 14px;
+    color: var(--ky-text-2);
+    transition: background-color 150ms var(--ky-ease-out),
+      color 150ms var(--ky-ease-out);
+
     &:hover {
-      background: #889aa4; //改变背景颜色
-      cursor: pointer; //改变鼠标样式为手型
+      background: var(--ky-accent-soft);
+      color: var(--ky-accent-deep);
+      cursor: pointer;
     }
   }
-
 }
 </style>

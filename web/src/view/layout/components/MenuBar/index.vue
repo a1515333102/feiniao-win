@@ -71,12 +71,13 @@ const select = (key: string, keyPath: string[]) => {
 
 <style scoped lang="scss">
 .el-menu {
-  background-color: $menuBg;
-  border: none; //消除边框
+  background-color: transparent;
+  border: none;
+  padding-top: 8px;
 }
+/* 折叠态弹出菜单：深墨底，和侧栏一体 */
 .子菜单 {
-  background-color: #ffffff;
-  border: none; //消除边框
+  background-color: #12171b;
+  border: none;
 }
-
 </style>

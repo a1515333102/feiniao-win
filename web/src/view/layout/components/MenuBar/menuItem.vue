@@ -40,28 +40,20 @@ defineProps({
 </script>
 
 <style scoped lang="scss">
-.el-menu {
-}
-
 .menu_span {
-  padding-left: 11px;
+  padding-left: 10px;
+  font-size: 13px;
+  letter-spacing: 0.02em;
 }
 
-.el-menu-item {
-  background-color: $subMenuHover;
-}
-
-el-sub-menu, el-menu-item {
-
-}
-.类内数据靠左 {
-  display: flex;
-  justify-content: flex-start;
+.el-icon {
+  font-size: 16px;
+  width: 16px;
+  flex-shrink: 0;
 }
 
 .parent {
   position: relative;
-
 }
 .菜单下文字 {
   position: absolute;
@@ -70,6 +62,6 @@ el-sub-menu, el-menu-item {
   left: 17px;
   align-items: flex-start;
   text-align: left;
-  padding-left: 0px; /* 可根据需要调整内边距 */
+  padding-left: 0px;
 }
 </style>
